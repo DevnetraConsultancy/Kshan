@@ -1,0 +1,52 @@
+<!doctype html>
+<!--! Kshan © 2026 Devnetra Consultancy. MIT License; see LICENSE.txt. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="Devnetra Consultancy">
+  <title>Kshan</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <span class="mark" aria-hidden="true">KS</span>
+    <h1>Kshan</h1>
+    <div class="delay" role="radiogroup" aria-label="Wait before the snap">
+      <label title="Snap now"><input type="radio" name="delay" value="0" checked><span>Now</span></label>
+      <label title="Wait 3 seconds"><input type="radio" name="delay" value="3"><span>3s</span></label>
+      <label title="Wait 5 seconds"><input type="radio" name="delay" value="5"><span>5s</span></label>
+    </div>
+  </header>
+
+  <main class="modes">
+    <button data-mode="area">
+      <svg viewBox="0 0 64 44" aria-hidden="true"><rect class="page" x="8" y="3" width="48" height="38" rx="4"/><rect class="hot" x="21" y="12" width="26" height="18" rx="2"/><path class="cross" d="M47 25v10M42 30h10"/></svg>
+      <span class="name">Area</span><kbd>1</kbd>
+    </button>
+    <button data-mode="visible">
+      <svg viewBox="0 0 64 44" aria-hidden="true"><rect class="hot" x="8" y="6" width="48" height="32" rx="4"/><path class="cross" d="M8 13.5h48"/></svg>
+      <span class="name">Visible view</span><kbd>2</kbd>
+    </button>
+    <button data-mode="full">
+      <svg viewBox="0 0 64 44" aria-hidden="true"><rect class="hot" x="19" y="2" width="26" height="40" rx="3"/><path class="cross" d="M24 9h16M24 15h16M24 21h10M24 29h16M24 35h12"/></svg>
+      <span class="name">Full page</span><kbd>3</kbd>
+    </button>
+    <button data-mode="scroll">
+      <svg viewBox="0 0 64 44" aria-hidden="true"><path class="page" d="M14 14V6a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v8"/><rect class="hot" x="14" y="14" width="36" height="16" rx="2"/><path class="cross" d="M32 19v20M26.5 33.5 32 39l5.5-5.5"/></svg>
+      <span class="name">Scroll</span><kbd>4</kbd>
+    </button>
+  </main>
+
+  <section class="auto" aria-label="After each snap">
+    <label><span>Copy automatically</span><input type="checkbox" id="autoCopy"></label>
+    <label><span>Save automatically</span><input type="checkbox" id="autoSave"></label>
+  </section>
+
+  <section class="recent" id="recent" aria-label="Recent snaps" hidden></section>
+
+  <footer>© 2026 Devnetra Consultancy</footer>
+  <script src="db.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

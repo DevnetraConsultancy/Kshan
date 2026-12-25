@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Kshan",
+  "version": "1.0.0",
+  "description": "Snap any part of a page, the visible view, the whole page or a scroll, in one click. Private, fast and beautifully simple.",
+  "author": "Devnetra Consultancy",
+  "minimum_chrome_version": "111",
+  "incognito": "split",
+  "permissions": ["activeTab", "scripting", "storage", "contextMenus"],
+  "background": { "service_worker": "background.js" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Kshan",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" }
+  },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "commands": {
+    "area": { "suggested_key": { "default": "Alt+Shift+1" }, "description": "Snap an area" },
+    "visible": { "suggested_key": { "default": "Alt+Shift+2" }, "description": "Snap the visible view" },
+    "full": { "suggested_key": { "default": "Alt+Shift+3" }, "description": "Snap the full page" },
+    "scroll": { "suggested_key": { "default": "Alt+Shift+4" }, "description": "Snap while scrolling" }
+  }
+}

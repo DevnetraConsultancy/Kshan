@@ -1,0 +1,137 @@
+/*! Kshan © 2026 Devnetra Consultancy. Released under the MIT License; see LICENSE.txt. */
+"use strict";
+importScripts("db.js");
+
+const MODES = {
+  area: "Snap an area",
+  visible: "Snap the visible view",
+  full: "Snap the full page",
+  scroll: "Snap while scrolling"
+};
+// Chrome allows two captures per second.
+const CAPTURE_GAP = 520;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+let lastCapture = 0;
+let queue = Promise.resolve();
+
+chrome.runtime.onInstalled.addListener(() => {
+  chrome.contextMenus.removeAll(() => {
+    for (const [id, title] of Object.entries(MODES)) {
+      chrome.contextMenus.create({ id, title, contexts: ["page", "image", "link", "selection"] });
+    }
+  });
+});
+
+chrome.runtime.onStartup.addListener(() => KshanDB.sweepOrphans());
+
+chrome.commands.onCommand.addListener((mode, tab) => snap(mode, tab));
+chrome.contextMenus.onClicked.addListener((info, tab) => snap(info.menuItemId, tab));
+
+chrome.runtime.onMessage.addListener((msg, sender, reply) => {
+  const work = {
+    snap: () => chrome.tabs.get(msg.tabId).then((tab) => { snap(msg.mode, tab, msg.delay); }),
+    frame: () => saveFrame(sender.tab, msg),
+    done: () => finish(sender.tab, msg),
+    cancel: () => KshanDB.removeSnap(msg.id)
+  }[msg?.type];
+  if (!work) return;
+  work().then((r) => reply(r ?? {}), (e) => reply({ error: String(e?.message || e) }));
+  return true;
+});
+
+async function snap(mode, tab, delay = 0) {
+  if (!MODES[mode]) return;
+  try {
+    tab ??= (await chrome.tabs.query({ active: true, lastFocusedWindow: true }))[0];
+    if (!tab) return;
+    chrome.storage.local.set({ lastMode: mode });
+    for (let left = delay; left > 0; left--) {
+      await badge(String(left));
+      await sleep(1000);
+    }
+    await badge("");
+    try {
+      await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["capture.js"] });
+    } catch {
+      return await snapProtected(mode, tab);
+    }
+    await chrome.scripting.executeScript({
+      target: { tabId: tab.id },
+      func: (m) => { globalThis.__kshan.start(m); },
+      args: [mode]
+    });
+  } catch (e) {
+    await failed(e);
+  }
+}
+
+// Browser pages and stores do not accept scripts, but the visible view can still be captured.
+async function snapProtected(mode, tab) {
+  const id = crypto.randomUUID();
+  const res = await saveFrame(tab, { id, seq: 0 });
+  if (res.away) throw new Error("The tab is no longer in view");
+  await finish(tab, {
+    id, mode, title: tab.title, url: tab.url,
+    crop: mode === "area",
+    note: mode === "area" ? "Drag to choose the area to keep"
+      : mode === "visible" ? "" : "The browser protects this page, so only the visible view was snapped"
+  });
+}
+
+function saveFrame(tab, msg) {
+  const job = queue.then(async () => {
+    const wait = lastCapture + CAPTURE_GAP - Date.now();
+    if (wait > 0) await sleep(wait);
+    // Never save a picture of another tab if the person switched away.
+    const inView = async () => (await chrome.tabs.get(tab.id)).active;
+    if (!(await inView())) return { away: true };
+    const data = await capture(tab.windowId);
+    if (!(await inView())) return { away: true };
+    const blob = await (await fetch(data)).blob();
+    await KshanDB.putFrame({ id: msg.id, seq: msg.seq, blob, part: msg.part });
+    return { ok: true };
+  });
+  queue = job.catch(() => {});
+  return job;
+}
+
+async function capture(windowId) {
+  for (let attempt = 0; ; attempt++) {
+    lastCapture = Date.now();
+    try {
+      return await chrome.tabs.captureVisibleTab(windowId, { format: "png" });
+    } catch (e) {
+      if (attempt >= 3) throw e;
+      await sleep(CAPTURE_GAP);
+    }
+  }
+}
+
+async function finish(tab, msg) {
+  if (msg.error) return failed(msg.error);
+  await KshanDB.putSnap({
+    id: msg.id, mode: msg.mode, at: Date.now(),
+    title: msg.title || "", url: msg.url || "", note: msg.note || "", crop: !!msg.crop
+  });
+  await KshanDB.prune();
+  await chrome.tabs.create({
+    url: chrome.runtime.getURL(`editor.html?new=1&id=${msg.id}`),
+    windowId: tab.windowId, index: tab.index + 1, openerTabId: tab.id
+  });
+}
+
+async function badge(text, color = "#000000") {
+  await chrome.action.setBadgeBackgroundColor({ color });
+  await chrome.action.setBadgeTextColor({ color: "#ffffff" });
+  await chrome.action.setBadgeText({ text });
+}
+
+async function failed(e) {
+  console.warn("Kshan:", e);
+  await chrome.action.setTitle({ title: `Kshan could not take the snap: ${e?.message || e}` });
+  await badge("!", "#c81e3a");
+  await sleep(4000);
+  await badge("");
+  await chrome.action.setTitle({ title: "Kshan" });
+}

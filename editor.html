@@ -1,0 +1,47 @@
+<!doctype html>
+<!--! Kshan © 2026 Devnetra Consultancy. MIT License; see LICENSE.txt. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="author" content="Devnetra Consultancy">
+  <title>Kshan</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+  <header>
+    <span class="mark" aria-hidden="true">KS</span>
+    <div class="about"><h1 id="title">Kshan</h1><p id="meta"></p></div>
+    <button class="plain" id="zoom" title="Switch between fit and actual size (0)">100%</button>
+    <button class="plain icon" id="discard" title="Delete this snap" aria-label="Delete this snap"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4.5h4V7M7 7l1 12.5h8L17 7M10.5 11v5M13.5 11v5"/></svg></button>
+    <div class="split">
+      <button id="save" title="Save PNG (Ctrl+S)">Save</button>
+      <button id="more" aria-label="Choose a file type" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
+      <div class="menu" id="menu" role="menu" hidden>
+        <button role="menuitem" data-save="png">PNG<small>Sharpest</small></button>
+        <button role="menuitem" data-save="jpg">JPG<small>Smaller file</small></button>
+        <button role="menuitem" data-save="pdf">PDF<small>For print</small></button>
+      </div>
+    </div>
+    <button class="primary" id="copy" title="Copy picture (Ctrl+C)">Copy</button>
+  </header>
+
+  <main id="view" tabindex="-1"><div id="sizer"><canvas id="stage"></canvas></div></main>
+
+  <div class="dock" id="dock" role="toolbar" aria-label="Mark up">
+    <div class="tools" id="tools"></div>
+    <i></i>
+    <div class="colors" id="colors" role="radiogroup" aria-label="Colour"></div>
+    <button id="size" title="Line size"><b></b></button>
+    <i></i>
+    <button id="undo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10h-3"/></svg></button>
+    <button id="redo" title="Redo (Ctrl+Y)" aria-label="Redo"><svg viewBox="0 0 24 24"><path d="m16 5 4 4-4 4M20 9H10a5 5 0 0 0 0 10h3"/></svg></button>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="db.js"></script>
+  <script src="pdf.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>
