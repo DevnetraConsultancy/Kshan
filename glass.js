@@ -18,7 +18,7 @@ function kshanGlass(el, name, { rim = 18, bend = 34 } = {}) {
   make("feDisplacementMap", { in: "soft", in2: "map", scale: bend, xChannelSelector: "R", yChannelSelector: "G" }, filter);
 
   let last = "";
-  new ResizeObserver(() => {
+  const shape = () => {
     const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight);
     if (!w || !h || last === `${w}x${h}`) return;
     last = `${w}x${h}`;
@@ -46,5 +46,6 @@ function kshanGlass(el, name, { rim = 18, bend = 34 } = {}) {
     for (const n of [filter, map]) { n.setAttribute("width", w); n.setAttribute("height", h); }
     map.setAttribute("href", c.toDataURL());
     el.style.setProperty("--lens", `url(#${name})`);
-  }).observe(el);
+  };
+  new ResizeObserver(() => requestAnimationFrame(shape)).observe(el);
 }

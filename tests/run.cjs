@@ -39,13 +39,19 @@ const PAGES = {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kshan-"));
     const ctx = await chromium.launchPersistentContext(dir, {
       channel: "chromium", viewport: null, acceptDownloads: true,
+      ignoreDefaultArgs: ["--hide-scrollbars"], // Windows shows scrollbars, and they change the layout.
       args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`, "--enable-unsafe-extension-debugging", "--window-size=1200,800", `--force-device-scale-factor=${dpr}`]
     });
     const sw = ctx.serviceWorkers()[0] || await ctx.waitForEvent("serviceworker");
     const ext = new URL(sw.url()).host;
     const cdp = await ctx.browser().newBrowserCDPSession();
+    // The same list a person sees under "Errors" on the extensions page.
+    const admin = await ctx.newPage(); await admin.goto("chrome://extensions");
+    await admin.evaluate(() => chrome.developerPrivate.updateProfileConfiguration({ inDeveloperMode: true }));
+    await admin.evaluate((id) => chrome.developerPrivate.updateExtensionConfiguration({ extensionId: id, errorCollection: true }), ext);
+    const reported = () => admin.evaluate(async (id) => { const i = await chrome.developerPrivate.getExtensionInfo(id); return [...i.runtimeErrors, ...i.manifestErrors].map((e) => e.message); }, ext);
     const errors = [];
-    sw.on("console", (m) => { if (/error|warn/.test(m.type())) errors.push(m.text()); });
+    sw.on("console", (m) => { if (/error|warn/.test(m.type()) || /Kshan:/.test(m.text())) errors.push(m.text()); });
     const watch = (p) => { p.on("pageerror", (e) => errors.push(String(e))); p.on("console", (m) => { if (m.type() === "error" || /Kshan:/.test(m.text())) errors.push(m.text()); }); };
     ctx.on("page", watch);
 
@@ -78,11 +84,12 @@ const PAGES = {
     }, [x, from, count, step]);
     const inOrder = (list, first = 0) => { const at = list.findIndex((n, i) => n !== first + i); assert.equal(at, -1, `row ${at} shows ${list[at]}`); };
     async function test(name, fn) {
-      if (process.env.ONLY && !name.includes(process.env.ONLY)) return;
+      if (process.env.ONLY && !new RegExp(process.env.ONLY).test(name)) return;
       errors.length = 0;
       try { await fn(); assert.deepEqual(errors, []); passed++; console.log(`ok    ${dpr}x  ${name}`); }
-      catch (e) { failed++; console.log(`FAIL  ${dpr}x  ${name}\n      ${String(e.message).split("\n").slice(0, 6).join("\n      ")}\n      ${errors.join(" | ")}`); }
-      for (const p of ctx.pages().slice(1)) await p.close().catch(() => {});
+      catch (e) { failed++; console.log(`FAIL  ${dpr}x  ${name}\n      ${String(e.message).split("\n").slice(0, 6).join("\n      ")}\n      ${errors.join(" | ")}`);
+        console.log("      state:", JSON.stringify(await sw.evaluate(async () => ({ badge: await chrome.action.getBadgeText({}), title: await chrome.action.getTitle({}), tabs: (await chrome.tabs.query({})).map((t) => [t.active, t.url || ""]) })).catch(String)), JSON.stringify(await Promise.all(ctx.pages().map((p) => p.evaluate(() => [location.pathname, document.hidden, !!document.querySelector("[data-kshan]"), scrollY]).catch(String))))); }
+      for (const p of ctx.pages().slice(1)) if (p !== admin) await p.close().catch(() => {});
     }
     async function visit(url) { const p = await ctx.newPage(); await p.goto(site + url); return p; }
     // Pastes into an ordinary page, the way a person would, and measures the picture.
@@ -231,6 +238,17 @@ const crop = await ed.evaluate(() => [doc.crop.w, doc.crop.h]); assert.deepEqual
       assert.equal(await p.locator("[data-mode]").count(), 4); await p.check("#autoSave"); await p.reload(); assert.ok(await p.isChecked("#autoSave")); await p.uncheck("#autoSave");
       if (SHOTS) for (const scheme of ["dark", "light"]) { await p.emulateMedia({ colorScheme: scheme }); await p.waitForTimeout(250); await p.screenshot({ path: `${SHOTS}/popup-${scheme}-${dpr}.png` }); }
     });
+    await test("editor stays quiet while the window and zoom change", async () => {
+      for (const url of ["/long", "/short", "/block"]) {
+        const p = await visit(url); const e = editor(); await press(p, url === "/block" ? "visible" : "full"); const ed = await e; await result(ed);
+        const win = await ctx.newCDPSession(ed); const { windowId } = await win.send("Browser.getWindowForTarget");
+        for (let w = 1200; w > 640; w -= 45) { await win.send("Browser.setWindowBounds", { windowId, bounds: { width: w, height: 500 + (w * 7) % 400 } }); await ed.waitForTimeout(40); }
+        await win.send("Browser.setWindowBounds", { windowId, bounds: { width: 1200, height: 800 } });
+        for (let i = 0; i < 4; i++) { await ed.keyboard.press("0"); await ed.waitForTimeout(40); }
+        await ed.mouse.move(500, 400); await ed.keyboard.down("Control"); for (let i = 0; i < 12; i++) await ed.mouse.wheel(0, i < 6 ? -200 : 200); await ed.keyboard.up("Control"); await ed.waitForTimeout(100);
+      }
+    });
+    await test("the extension's Errors page is empty after everything above", async () => { assert.deepEqual(await reported(), []); });
     await ctx.close();
     fs.rmSync(dir, { recursive: true, force: true });
   }

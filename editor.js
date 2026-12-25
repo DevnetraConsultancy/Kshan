@@ -501,7 +501,7 @@ async function save(type, quiet) {
     setTimeout(() => URL.revokeObjectURL(link.href), 60000);
     if (!quiet) toast(`${type.toUpperCase()} saved to Downloads`);
   } catch (e) {
-    console.warn("Kshan:", e);
+    console.debug("Kshan:", e);
     toast("The file could not be made. Crop the snap and try again.");
   }
 }
@@ -519,7 +519,7 @@ async function copy(quiet) {
     if (!quiet) toast("Copied. Paste it anywhere.");
     return true;
   } catch (e) {
-    console.warn("Kshan:", e);
+    console.debug("Kshan:", e);
     button.textContent = "Copy";
     if (!quiet) toast("Copying was blocked. Click the page once and try again, or use Save.");
     return false;
@@ -626,10 +626,15 @@ view.addEventListener("wheel", (e) => {
 }, { passive: false });
 kshanGlass($("#bar"), "lens-bar");
 kshanGlass($("#dock"), "lens-dock");
-new ResizeObserver(() => { refit(); placeText(); }).observe(view);
+// Fitting changes the page size, so it waits for the next frame instead of looping inside this one.
+let fitting = 0;
+new ResizeObserver(() => {
+  cancelAnimationFrame(fitting);
+  fitting = requestAnimationFrame(() => { refit(); placeText(); });
+}).observe(view);
 
 load().catch((e) => {
-  console.warn("Kshan:", e);
+  console.debug("Kshan:", e);
   empty();
   $("#title").textContent = "This snap could not be opened";
 });

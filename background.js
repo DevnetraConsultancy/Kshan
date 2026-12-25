@@ -101,7 +101,9 @@ async function capture(windowId) {
   for (let attempt = 0; ; attempt++) {
     lastCapture = Date.now();
     try {
-      return await chrome.tabs.captureVisibleTab(windowId, { format: "png" });
+      // The browser sometimes never answers; ask again rather than wait for ever.
+      const late = sleep(4000).then(() => { throw new Error("The browser did not return a picture in time"); });
+      return await Promise.race([chrome.tabs.captureVisibleTab(windowId, { format: "png" }), late]);
     } catch (e) {
       if (attempt >= 3) throw e;
       await sleep(CAPTURE_GAP);
@@ -129,7 +131,7 @@ async function badge(text, color = "#000000") {
 }
 
 async function failed(e) {
-  console.warn("Kshan:", e);
+  console.debug("Kshan:", e);
   await chrome.action.setTitle({ title: `Kshan could not take the snap: ${e?.message || e}` });
   await badge("!", "#c81e3a");
   await sleep(4000);
