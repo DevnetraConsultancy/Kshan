@@ -263,7 +263,21 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and checks, and [SECURIT
   </tr>
 </table>
 
-**More from Devnetra:** [Sutra](https://github.com/DevnetraConsultancy/Sutra-Fast-Bookmark-Manager), a fast, private new tab · [Smriti](https://github.com/DevnetraConsultancy/Smriti-Auto-Fast-Browser-Form-Filler), a private form filler · [NDM](https://github.com/DevnetraConsultancy/NDM-Nee-Download-Manager), a download manager for Windows
+### More from Devnetra
+
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Product | What It Does | Type |
+| --- | --- | --- | --- |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/bookmark.svg"><img src="docs/icons/light/bookmark.svg" width="20" height="20" align="absmiddle" alt=""></picture> | [**Sutra**](https://github.com/DevnetraConsultancy/Sutra-Fast-Bookmark-Manager) | A fast, private new tab with your bookmarks in groups | Chrome&nbsp;extension |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/text-cursor-input.svg"><img src="docs/icons/light/text-cursor-input.svg" width="20" height="20" align="absmiddle" alt=""></picture> | [**Smriti**](https://github.com/DevnetraConsultancy/Smriti-Auto-Fast-Browser-Form-Filler) | A private form filler: one click fills the whole form | Chrome&nbsp;extension |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/download.svg"><img src="docs/icons/light/download.svg" width="20" height="20" align="absmiddle" alt=""></picture> | [**NDM**](https://github.com/DevnetraConsultancy/NDM-Nee-Download-Manager) | A download manager with parallel connections, video and torrents | Windows |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/calendar-check.svg"><img src="docs/icons/light/calendar-check.svg" width="20" height="20" align="absmiddle" alt=""></picture> | [**GodWatch**](https://godwatch-theta.vercel.app) | A daily habit tracker with streaks and analytics | Website |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/chart-no-axes-gantt.svg"><img src="docs/icons/light/chart-no-axes-gantt.svg" width="20" height="20" align="absmiddle" alt=""></picture> | [**NeeLine**](https://neeline.vercel.app) | All of history on one number line | Website |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/images.svg"><img src="docs/icons/light/images.svg" width="20" height="20" align="absmiddle" alt=""></picture> | [**FamilyVista**](https://familyvista.vercel.app) | Private family photo albums, shared by email | Website |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/map.svg"><img src="docs/icons/light/map.svg" width="20" height="20" align="absmiddle" alt=""></picture> | [**GeoOnline**](https://devnetra-study.pages.dev/geography/) | A map atlas and quiz for UPSC | Website |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/calculator.svg"><img src="docs/icons/light/calculator.svg" width="20" height="20" align="absmiddle" alt=""></picture> | [**Math Champion**](https://devnetra-study.pages.dev/math) | Quantitative aptitude for SSC, with every step shown | Website |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/landmark.svg"><img src="docs/icons/light/landmark.svg" width="20" height="20" align="absmiddle" alt=""></picture> | [**Polity Master**](https://devnetra-study.pages.dev/polity) | The whole Indian Polity syllabus, in Bengali | Website |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/brain.svg"><img src="docs/icons/light/brain.svg" width="20" height="20" align="absmiddle" alt=""></picture> | [**Reasoning Master**](https://devnetra-study.pages.dev/reasoning) | Verbal and non-verbal reasoning, in Bengali | Website |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/library.svg"><img src="docs/icons/light/library.svg" width="20" height="20" align="absmiddle" alt=""></picture> | [**Static GK**](https://devnetra-study.pages.dev/static-gk) | Static GK to learn, revise and quiz, in Bengali | Website |
 
 <div align="center">
 
