@@ -6,67 +6,265 @@
 
 **Snap any part of a page, or all of it, in one click.**
 
-<sub>क्षण · *“moment”*</sub>
+<sub>क्षण · *“moment”* — because a good one should not take five clicks to keep</sub>
 
-<img src="docs/showcase/editor.jpg" alt="Kshan editor with a full-page snap" width="100%">
+<br>
+
+[![Release](https://img.shields.io/github/v/release/DevnetraConsultancy/Kshan?style=flat-square&color=000&labelColor=555&label=release)](https://github.com/DevnetraConsultancy/Kshan/releases/latest)
+[![License: MIT](https://img.shields.io/badge/license-MIT-000?style=flat-square)](LICENSE.txt)
+[![Manifest V3](https://img.shields.io/badge/Manifest-V3-000?style=flat-square&logo=googlechrome&logoColor=white)](manifest.json)
+[![Chrome 111+](https://img.shields.io/badge/Chrome-111%2B-000?style=flat-square)](#install)
+[![Zero dependencies](https://img.shields.io/badge/dependencies-0-000?style=flat-square)](#for-developers)
+[![No network requests](https://img.shields.io/badge/network%20requests-0-000?style=flat-square)](#privacy)
+[![Stars](https://img.shields.io/github/stars/DevnetraConsultancy/Kshan?style=flat-square&color=000)](https://github.com/DevnetraConsultancy/Kshan/stargazers)
+
+[**Download**](https://github.com/DevnetraConsultancy/Kshan/releases/latest) &nbsp;·&nbsp;
+[Four Snaps](#four-snaps) &nbsp;·&nbsp;
+[Tour](#a-quick-tour) &nbsp;·&nbsp;
+[Features](#features) &nbsp;·&nbsp;
+[Install](#install) &nbsp;·&nbsp;
+[Privacy](#privacy) &nbsp;·&nbsp;
+[Changelog](CHANGELOG.md)
+
+<br>
+
+<img src="docs/showcase/hero.jpg" alt="A whole page snapped and marked up in the Kshan editor, with the Kshan menu beside it" width="100%">
 
 </div>
 
-## Four snaps
+<br>
 
-| Snap | Key | What it does |
-| --- | --- | --- |
-| **Area** | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>1</kbd> | Drag any area, or click a block. Drag to the screen edge to go past it. |
-| **Visible View** | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>2</kbd> | What you see now. |
-| **Full Page** | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>3</kbd> | Top to bottom, scrolled for you. |
-| **Scroll** | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>4</kbd> | Starts where you are and scrolls until you press Enter. Works on chats, feeds and side panels. |
+<table>
+<tr>
+<td width="33%" valign="top">
 
-Every snap is copied at once, so you can paste it straight away. The editor then offers crop, arrow, box, pen, highlighter, text, numbered steps and hide, and saves PNG, JPG or PDF.
+### ⚡ One Click
+Choose a snap and it is already on your clipboard. Paste it into a chat, a mail or a document.
 
-<img src="docs/showcase/area.jpg" alt="Choosing an area" width="100%">
+</td>
+<td width="33%" valign="top">
 
-## Install
+### 🎯 Exact to the Pixel
+No cut edges, no repeated rows, no missing last line. [Every pixel is checked](#checked-pixel-by-pixel) at four screen scales.
 
-1. Unzip `Kshan-v1.4.0.zip`.
-2. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
-3. Choose **Load unpacked** and pick the `Kshan` folder.
+</td>
+<td width="33%" valign="top">
+
+### 🛡️ Private
+No account, no upload, no tracking. Kshan makes no network requests at all.
+
+</td>
+</tr>
+</table>
+
+## Four Snaps
+
+| | Snap | Keys | What it does |
+| --- | --- | --- | --- |
+| ⛶ | **Area** | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>1</kbd> | Drag any area, or click a block to take exactly that block. Drag to the screen edge and the page scrolls along. |
+| 🖥️ | **Visible View** | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>2</kbd> | Just what you see now. |
+| 📄 | **Full Page** | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>3</kbd> | Top to bottom and side to side, scrolled for you. |
+| 📜 | **Scroll** | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>4</kbd> | Starts where you are and keeps going until you press <kbd>Enter</kbd>. Made for chats, feeds and side panels. |
+
+> **Example:** a long recipe page. Press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>3</kbd>, wait a few seconds, then press <kbd>Ctrl</kbd> <kbd>V</kbd> in a chat. The whole recipe is there, in one picture.
+
+## A Quick Tour
+
+<img src="docs/showcase/tour.jpg" alt="Annotated tour of the editor: copy, save, hide, highlight, numbered steps, boxes, crop and undo" width="100%">
+
+## Features
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**Capture**
+- 🧩 **Smart blocks**: point at a card, picture or table and click
+- 🪟 **Inner panels**: works in apps that scroll a panel, not the page
+- ↔️ **Wide pages**: Full Page takes the whole width too
+- 📌 **Pinned bars appear once**, not on every screen
+- 🖼️ **Lazy pictures** are given time to load
+- ⏱️ **3 or 5 second wait**, to open a menu before the snap
+
+</td>
+<td width="50%" valign="top">
+
+**Mark Up**
+- ➡️ **Arrow, box, pen and text**
+- 🖍️ **Highlighter** that keeps the words readable
+- 🔢 **Numbered steps** that count by themselves
+- 🙈 **Hide** phone numbers, names and keys
+- ✂️ **Crop**, and move any mark later
+- ↩️ **Undo and redo** for everything
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**Save and Share**
+- 📋 **Copied automatically**, and copied again when you ask
+- 💾 **PNG, JPG or PDF**
+- 📥 **Save Automatically**, if you want every snap as a file
+- 🔎 **Full sharpness** on high-resolution screens
+
+</td>
+<td width="50%" valign="top">
+
+**Quick to Use**
+- ⌨️ **A key for each snap**, and you can change them
+- 🔁 **Enter repeats** your last kind of snap from the menu
+- 🖱️ **Right-click menu** on any page
+- 🪶 **Two switches**, no settings page to learn
+
+</td>
+</tr>
+</table>
+
+## Gallery
+
+<table>
+<tr>
+<td width="50%"><img src="docs/showcase/area.jpg" alt="Dragging an area, with its size shown below"><p align="center"><sub><b>Area</b> · drag it, or click a block</sub></p></td>
+<td width="50%"><img src="docs/showcase/scroll.jpg" alt="A scrolling snap in progress with a Stop and Keep button"><p align="center"><sub><b>Scroll</b> · stop whenever you have enough</sub></p></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/showcase/editor.jpg" alt="The editor with a box, an arrow, steps, a highlight and hidden numbers"><p align="center"><sub><b>Editor</b> · mark up, hide, crop</sub></p></td>
+<td width="50%" align="center"><img src="docs/showcase/popup.png" alt="The Kshan menu with four snaps" width="264"><p align="center"><sub><b>Menu</b> · four snaps, two switches</sub></p></td>
+</tr>
+</table>
+
+## Keyboard Shortcuts
+
+| Keys | Action |
+| --- | --- |
+| <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>1</kbd> – <kbd>4</kbd> | Take a snap from any page |
+| <kbd>1</kbd> – <kbd>4</kbd> | Take a snap from the open menu |
+| <kbd>Enter</kbd> | Stop a long snap and keep it |
+| <kbd>Esc</kbd> | Cancel |
+| <kbd>Ctrl</kbd> <kbd>C</kbd> · <kbd>Ctrl</kbd> <kbd>S</kbd> | Copy or save, in the editor |
+| <kbd>Ctrl</kbd> <kbd>Z</kbd> · <kbd>Ctrl</kbd> <kbd>Y</kbd> | Undo or redo |
+| <kbd>C</kbd> <kbd>A</kbd> <kbd>R</kbd> <kbd>P</kbd> <kbd>M</kbd> <kbd>T</kbd> <kbd>N</kbd> <kbd>H</kbd> | Crop, Arrow, Box, Pen, Highlighter, Text, Step, Hide |
+| <kbd>V</kbd> · <kbd>Del</kbd> | Move a mark, or delete it |
+| <kbd>0</kbd> · <kbd>Ctrl</kbd> + wheel | Fit or actual size, zoom |
 
 If another extension already uses a key, set your own at `chrome://extensions/shortcuts`.
 
-## Good to know
+## Install
 
-- Browser pages, such as settings and the web store, do not allow scrolling by extensions. Kshan snaps their visible view instead.
-- Bars pinned to the page appear once. Items pinned to the bottom, such as chat bubbles, are left out of long snaps.
-- One snap holds up to 60,000 device pixels in height.
-- The browser allows two captures a second, so a long page takes about half a second per screen.
+1. Download **`Kshan-vX.Y.Z.zip`** from the [latest release](https://github.com/DevnetraConsultancy/Kshan/releases/latest) and unzip it.
+2. Open `chrome://extensions` and turn on **Developer mode** (top right).
+3. Click **Load unpacked** and choose the unzipped `Kshan` folder, the one with `manifest.json` in it.
+4. Pin **Ks** to the toolbar, open any page and click it.
+
+> [!TIP]
+> Keep the folder where it is after loading: Chrome runs the extension from it. Kshan needs Chrome 111 or later. Edge and Brave are built on the same engine.
 
 ## Privacy
 
-Kshan makes no network requests. Only your latest snap is kept, on your device, until you take the next one. See the [privacy policy](privacy-policy.html).
+| Kshan never… | |
+| --- | --- |
+| uploads your snaps | It makes no network requests at all |
+| tracks you | No analytics, no telemetry, no ads, no account |
+| watches your browsing | It sees a page only after you start a snap there |
+| keeps a history | Only the latest snap is stored, on your device, until the next one |
+| runs remote code | Everything ships inside the extension (Manifest V3) |
 
-## For developers
+| Permission | Why |
+| --- | --- |
+| `activeTab`, `scripting` | See and scroll the current tab, only after you start a snap |
+| `storage` | Remember your settings |
+| `contextMenus` | The right-click menu |
 
-Plain HTML, CSS and JavaScript, with no build step and no dependencies.
+Full details in the [privacy policy](privacy-policy.html).
+
+## Checked Pixel by Pixel
+
+A screenshot tool that loses one line is worse than none. So Kshan is tested on sheets where **every pixel holds its own address**. If a snap cuts, repeats or shifts anything, the test names the exact pixel.
+
+| Check | How much |
+| --- | --- |
+| Pixel audit | 72 snaps at 100, 125, 150 and 200% screen scale, and at three page zooms |
+| End-to-end tests | 24 tests, run in a real Chromium at each scale |
+
+## FAQ
+
+<details>
+<summary><b>What is the difference between Full Page and Scroll?</b></summary>
+<br><b>Full Page</b> always starts at the top and takes everything. <b>Scroll</b> starts where you are and stops when you say so, which suits chats and endless feeds.
+</details>
+
+<details>
+<summary><b>Why does a long page take a few seconds?</b></summary>
+<br>Chrome lets an extension take two pictures a second, so allow about half a second for each screen of the page.
+</details>
+
+<details>
+<summary><b>Why can I only snap the visible view on some pages?</b></summary>
+<br>Chrome does not let extensions scroll its own pages, such as settings and the Chrome Web Store.
+</details>
+
+<details>
+<summary><b>Is there a size limit?</b></summary>
+<br>Yes. One snap holds up to 60,000 pixels in height and 20,000 in width. Kshan tells you if a page is taller than that.
+</details>
+
+<details>
+<summary><b>Something fixed to the bottom of the page is missing. Why?</b></summary>
+<br>Chat bubbles and cookie bars would repeat on every screen, so long snaps leave them out. <b>Visible View</b> keeps them.
+</details>
+
+## For Developers
+
+No build step and no dependencies: plain HTML, CSS and JavaScript.
 
 ```
-manifest.json   Manifest V3
-background.js   Starts snaps, takes frames, opens the editor
-capture.js      Runs in the page: area picker, scrolling, pinned bars
-editor.*        Joins frames, mark-up, copy and save
-pdf.js          PDF writer
-db.js           Latest snap, in IndexedDB
-popup.*         Toolbar panel
-theme.css       Shared colours
-tests/run.cjs   End-to-end tests in Chromium (needs Playwright)
-tests/audit.cjs Pixel audit: every edge and join, at 100, 125, 150 and 200% screen scale
+manifest.json     Manifest V3
+background.js     Starts snaps, takes frames, opens the editor
+capture.js        Runs in the page: area picker, scrolling, pinned bars
+editor.*          Joins frames, mark-up, copy and save
+popup.*           Toolbar menu
+theme.css         Shared colours
+pdf.js, db.js     PDF writer, and the latest snap in IndexedDB
+tests/run.cjs     End-to-end tests in Chromium (needs Playwright)
+tests/audit.cjs   Pixel audit of every edge and join
+tools/            Icons and packaging
 ```
 
-`npm test` runs the tests. `npm run package` makes the folder and zip in `dist/`.
+```sh
+npm test            # end-to-end tests
+npm run audit       # pixel audit
+npm run package     # folder and zip in dist/
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and checks, and [SECURITY.md](SECURITY.md) to report a vulnerability.
 
 ## About
 
-<img src="docs/brand/devnetra-logo-dark-text.svg" alt="Devnetra Consultancy" width="140">
+<table>
+  <tr>
+    <td width="170" align="center" valign="middle">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/brand/devnetra-logo-white-text.svg">
+        <img src="docs/brand/devnetra-logo-dark-text.svg" alt="Devnetra Consultancy" width="140">
+      </picture>
+    </td>
+    <td valign="middle">
+      <strong>Devnetra Consultancy</strong> designs and builds thoughtful, privacy-first software.<br>
+      Kshan answers a simple question: why should a screenshot take more than one click?<br><br>
+      📧 <a href="mailto:devnetraconsultancy@gmail.com">devnetraconsultancy@gmail.com</a> · support, feedback and partnerships
+    </td>
+  </tr>
+</table>
 
-**Devnetra Consultancy** designs and builds thoughtful, privacy-first software. 📧 devnetraconsultancy@gmail.com
+**More from Devnetra:** [Sutra](https://github.com/DevnetraConsultancy/Sutra-Fast-Bookmark-Manager), a fast, private new tab · [Smriti](https://github.com/DevnetraConsultancy/Smriti-Auto-Fast-Browser-Form-Filler), a private form filler · [NDM](https://github.com/DevnetraConsultancy/NDM-Nee-Download-Manager), a download manager for Windows
 
-<sub>Released under the [MIT License](LICENSE.txt) · © 2026 Devnetra Consultancy</sub>
+<div align="center">
+
+<br>
+
+If Kshan saves you a few clicks, ⭐ the repository and tell a friend who still crops by hand.
+
+<sub>Released under the <a href="LICENSE.txt">MIT License</a> · © 2026 Devnetra Consultancy</sub>
+
+</div>

@@ -531,7 +531,9 @@ globalThis.__kshan ??= (() => {
       return;
     }
     const life = new AbortController();
-    const job = active = { id: crypto.randomUUID(), seq: 0, stop: "", note: "", signal: life.signal };
+    // crypto.randomUUID does not exist on http pages.
+    const id = Array.from(crypto.getRandomValues(new Uint32Array(4)), (n) => n.toString(36)).join("");
+    const job = active = { id, seq: 0, stop: "", note: "", signal: life.signal };
     const info = { id: job.id, mode, title: document.title, url: location.href };
     try {
       await modes[mode](job);

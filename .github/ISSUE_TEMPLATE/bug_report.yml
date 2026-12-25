@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in Kshan does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open this page: ...
+        2. Choose Full Page
+  - type: dropdown
+    id: snap
+    attributes:
+      label: Which snap?
+      options: [Area, Visible View, Full Page, Scroll, Editor, Something else]
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page address
+      description: If the page is public. Never share a private address.
+  - type: input
+    id: version
+    attributes:
+      label: Kshan version
+      description: Shown on Kshan's card in chrome://extensions
+      placeholder: "1.4.1"
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and version
+      placeholder: "Chrome 131 on Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: errors
+    attributes:
+      label: Errors, if any
+      description: Anything shown under "Errors" on Kshan's card in chrome://extensions
+      render: text

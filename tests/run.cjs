@@ -40,7 +40,8 @@ const PAGES = {
     const ctx = await chromium.launchPersistentContext(dir, {
       channel: "chromium", viewport: null, acceptDownloads: true,
       ignoreDefaultArgs: ["--hide-scrollbars"], // Windows shows scrollbars, and they change the layout.
-      args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`, "--enable-unsafe-extension-debugging", "--window-size=1200,800", `--force-device-scale-factor=${dpr}`]
+      args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`, "--enable-unsafe-extension-debugging", "--window-size=1200,800", `--force-device-scale-factor=${dpr}`,
+        `--host-resolver-rules=MAP plain.example 127.0.0.1:${new URL(site).port}`]
     });
     const sw = ctx.serviceWorkers()[0] || await ctx.waitForEvent("serviceworker");
     const ext = new URL(sw.url()).host;
@@ -115,6 +116,11 @@ const PAGES = {
       const top = await ed.evaluate(([x]) => { const d = base.getContext("2d").getImageData(x, 0, 1, base.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (!d[i] && d[i + 1] === 255 && !d[i + 2]) n++; return n; }, [px(20)]);
       near(top, px(40), 1, "pinned badge appears once");
       assert.equal(await p.evaluate(() => scrollY), 700); assert.equal(await p.evaluate(() => document.documentElement.outerHTML), before);
+    });
+    await test("a plain http page, where the browser offers fewer features", async () => {
+      const p = await ctx.newPage(); await p.goto("http://plain.example/long"); assert.equal(await p.evaluate(() => isSecureContext), false);
+      const e = editor(); await press(p, "full"); const r = await result(await e); near(r.h, px(4050), 1, "height");
+      const area = editor(); await press(p, "area"); await p.waitForSelector("[data-kshan]", { state: "attached" }); await p.waitForTimeout(150); await p.keyboard.press("Enter"); await result(await area);
     });
     await test("full page of an app with an inner scroll panel", async () => {
       const p = await visit("/inner"); const e = editor(); await press(p, "full"); const ed = await e; const r = await result(ed);

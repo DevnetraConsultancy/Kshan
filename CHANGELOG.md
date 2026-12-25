@@ -2,6 +2,9 @@
 
 All notable changes to Kshan. Dates are in YYYY-MM-DD.
 
+## 1.4.1 — 2026-12-25
+- Fixed: nothing happened on pages with a plain `http://` address. All four snaps work there now.
+
 ## 1.4.0 — 2026-12-25
 - The interface is white with black, still flat and plain. The logo stays white on black.
 
