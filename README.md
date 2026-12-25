@@ -268,62 +268,62 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and checks, and [SECURIT
 <table>
 <tr><th colspan="3" align="left"><br>Browser Extensions</th></tr>
 <tr>
-<td width="52" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/bookmark.svg"><img src="docs/icons/light/bookmark.svg" width="20" height="20" align="absmiddle" alt=""></picture></td>
+<td width="64" align="center"><a href="https://github.com/DevnetraConsultancy/Sutra-Fast-Bookmark-Manager"><img src="docs/logos/sutra.png" width="36" height="36" alt="Sutra logo"></a></td>
 <td width="190"><a href="https://github.com/DevnetraConsultancy/Sutra-Fast-Bookmark-Manager"><b>Sutra</b></a></td>
-<td width="596">A fast, private new tab with your bookmarks in groups</td>
+<td width="584">A fast, private new tab with your bookmarks in groups</td>
 </tr>
 <tr>
-<td width="52" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/text-cursor-input.svg"><img src="docs/icons/light/text-cursor-input.svg" width="20" height="20" align="absmiddle" alt=""></picture></td>
+<td width="64" align="center"><a href="https://github.com/DevnetraConsultancy/Smriti-Auto-Fast-Browser-Form-Filler"><img src="docs/logos/smriti.png" width="36" height="36" alt="Smriti logo"></a></td>
 <td width="190"><a href="https://github.com/DevnetraConsultancy/Smriti-Auto-Fast-Browser-Form-Filler"><b>Smriti</b></a></td>
-<td width="596">A private form filler: one click fills the whole form</td>
+<td width="584">A private form filler: one click fills the whole form</td>
 </tr>
 <tr><th colspan="3" align="left"><br>Windows Software</th></tr>
 <tr>
-<td width="52" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/download.svg"><img src="docs/icons/light/download.svg" width="20" height="20" align="absmiddle" alt=""></picture></td>
+<td width="64" align="center"><a href="https://github.com/DevnetraConsultancy/NDM-Nee-Download-Manager"><img src="docs/logos/ndm.png" width="36" height="36" alt="NDM logo"></a></td>
 <td width="190"><a href="https://github.com/DevnetraConsultancy/NDM-Nee-Download-Manager"><b>NDM</b></a></td>
-<td width="596">A download manager with parallel connections, video and torrents</td>
+<td width="584">A download manager with parallel connections, video and torrents</td>
 </tr>
 <tr><th colspan="3" align="left"><br>Learning and Exams</th></tr>
 <tr>
-<td width="52" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/map.svg"><img src="docs/icons/light/map.svg" width="20" height="20" align="absmiddle" alt=""></picture></td>
+<td width="64" align="center"><a href="https://devnetra-study.pages.dev/geography/"><img src="docs/logos/geoonline.png" width="36" height="36" alt="GeoOnline logo"></a></td>
 <td width="190"><a href="https://devnetra-study.pages.dev/geography/"><b>GeoOnline</b></a></td>
-<td width="596">A map atlas and quiz for UPSC</td>
+<td width="584">A map atlas and quiz for UPSC</td>
 </tr>
 <tr>
-<td width="52" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/landmark.svg"><img src="docs/icons/light/landmark.svg" width="20" height="20" align="absmiddle" alt=""></picture></td>
+<td width="64" align="center"><a href="https://devnetra-study.pages.dev/polity"><img src="docs/logos/polity.png" width="36" height="36" alt="Polity Master logo"></a></td>
 <td width="190"><a href="https://devnetra-study.pages.dev/polity"><b>Polity&nbsp;Master</b></a></td>
-<td width="596">The whole Indian Polity syllabus, in Bengali</td>
+<td width="584">The whole Indian Polity syllabus, in Bengali</td>
 </tr>
 <tr>
-<td width="52" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/calculator.svg"><img src="docs/icons/light/calculator.svg" width="20" height="20" align="absmiddle" alt=""></picture></td>
+<td width="64" align="center"><a href="https://devnetra-study.pages.dev/math"><img src="docs/logos/math.png" width="36" height="36" alt="Math Champion logo"></a></td>
 <td width="190"><a href="https://devnetra-study.pages.dev/math"><b>Math&nbsp;Champion</b></a></td>
-<td width="596">Quantitative aptitude for SSC, with every step shown</td>
+<td width="584">Quantitative aptitude for SSC, with every step shown</td>
 </tr>
 <tr>
-<td width="52" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/brain.svg"><img src="docs/icons/light/brain.svg" width="20" height="20" align="absmiddle" alt=""></picture></td>
+<td width="64" align="center"><a href="https://devnetra-study.pages.dev/reasoning"><img src="docs/logos/reasoning.png" width="36" height="36" alt="Reasoning Master logo"></a></td>
 <td width="190"><a href="https://devnetra-study.pages.dev/reasoning"><b>Reasoning&nbsp;Master</b></a></td>
-<td width="596">Verbal and non-verbal reasoning, in Bengali</td>
+<td width="584">Verbal and non-verbal reasoning, in Bengali</td>
 </tr>
 <tr>
-<td width="52" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/library.svg"><img src="docs/icons/light/library.svg" width="20" height="20" align="absmiddle" alt=""></picture></td>
+<td width="64" align="center"><a href="https://devnetra-study.pages.dev/static-gk"><img src="docs/logos/sgk.png" width="36" height="36" alt="Static GK logo"></a></td>
 <td width="190"><a href="https://devnetra-study.pages.dev/static-gk"><b>Static&nbsp;GK</b></a></td>
-<td width="596">Static GK to learn, revise and quiz, in Bengali</td>
+<td width="584">Static GK to learn, revise and quiz, in Bengali</td>
 </tr>
 <tr>
-<td width="52" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/chart-no-axes-gantt.svg"><img src="docs/icons/light/chart-no-axes-gantt.svg" width="20" height="20" align="absmiddle" alt=""></picture></td>
+<td width="64" align="center"><a href="https://neeline.vercel.app"><img src="docs/logos/neeline.png" width="36" height="36" alt="NeeLine logo"></a></td>
 <td width="190"><a href="https://neeline.vercel.app"><b>NeeLine</b></a></td>
-<td width="596">All of history on one number line</td>
+<td width="584">All of history on one number line</td>
 </tr>
 <tr><th colspan="3" align="left"><br>Daily Life</th></tr>
 <tr>
-<td width="52" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/calendar-check.svg"><img src="docs/icons/light/calendar-check.svg" width="20" height="20" align="absmiddle" alt=""></picture></td>
+<td width="64" align="center"><a href="https://godwatch-theta.vercel.app"><img src="docs/logos/godwatch.png" width="36" height="36" alt="GodWatch logo"></a></td>
 <td width="190"><a href="https://godwatch-theta.vercel.app"><b>GodWatch</b></a></td>
-<td width="596">A daily habit tracker with streaks and analytics</td>
+<td width="584">A daily habit tracker with streaks and analytics</td>
 </tr>
 <tr>
-<td width="52" align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/images.svg"><img src="docs/icons/light/images.svg" width="20" height="20" align="absmiddle" alt=""></picture></td>
+<td width="64" align="center"><a href="https://familyvista.vercel.app"><img src="docs/logos/familyvista.png" width="36" height="36" alt="FamilyVista logo"></a></td>
 <td width="190"><a href="https://familyvista.vercel.app"><b>FamilyVista</b></a></td>
-<td width="596">Private family photo albums, shared by email</td>
+<td width="584">Private family photo albums, shared by email</td>
 </tr>
 </table>
 
