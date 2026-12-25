@@ -25,7 +25,7 @@ if (chrome.extension.inIncognitoContext) buildMenu();
 function buildMenu() {
   chrome.contextMenus.removeAll(() => {
     for (const [id, title] of Object.entries(MODES)) {
-      chrome.contextMenus.create({ id, title, contexts: ["page", "image", "link", "selection"] });
+      chrome.contextMenus.create({ id, title, contexts: ["page", "frame", "selection", "link", "editable", "image", "video", "audio"] });
     }
   });
 }
@@ -35,6 +35,17 @@ chrome.runtime.onStartup.addListener(() => KshanDB.sweepOrphans());
 chrome.commands.onCommand.addListener((mode, tab) => snap(mode, tab));
 chrome.contextMenus.onClicked.addListener((info, tab) => snap(info.menuItemId, tab));
 
+// Each running snap keeps a line open. If the page closes or changes first, its frames go too.
+const running = new Set();
+chrome.runtime.onConnect.addListener((line) => {
+  running.add(line.name);
+  line.onDisconnect.addListener(() => {
+    if (!running.delete(line.name)) return;
+    queue = queue.then(() => KshanDB.removeSnap(line.name)).catch(() => {});
+    failed("The page closed or changed before the snap was finished");
+  });
+});
+
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
   const work = {
     snap: () => chrome.tabs.get(msg.tabId).then((tab) => { snap(msg.mode, tab, msg.delay); }),
@@ -43,6 +54,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     cancel: () => KshanDB.removeSnap(msg.id)
   }[msg?.type];
   if (!work) return;
+  if (msg.type === "done" || msg.type === "cancel") running.delete(msg.id);
   work().then((r) => reply(r ?? {}), (e) => reply({ error: String(e?.message || e) }));
   return true;
 });
@@ -60,6 +72,9 @@ async function snap(mode, tab, delay = 0) {
     await badge("");
     try {
       await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["capture.js"] });
+      // An SVG file has no room for the picker, and the PDF viewer keeps the mouse and keys.
+      const [{ result }] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: () => document.documentElement?.namespaceURI?.endsWith("xhtml") && document.contentType !== "application/pdf" && !document.querySelector("body > embed[type='application/pdf']") });
+      if (!result) throw new Error("Not a web page");
     } catch {
       return await snapProtected(mode, tab);
     }
@@ -82,7 +97,7 @@ async function snapProtected(mode, tab) {
     id, mode, title: tab.title, url: tab.url,
     crop: mode === "area",
     note: mode === "area" ? "Drag to choose the area to keep"
-      : mode === "visible" ? "" : "The browser protects this page, so only the visible view was snapped"
+      : mode === "visible" ? "" : "Kshan cannot scroll this page, so only the visible view was snapped"
   });
 }
 
@@ -118,16 +133,26 @@ async function capture(windowId) {
 }
 
 async function finish(tab, msg) {
-  if (msg.error) return failed(msg.error);
+  if (msg.error) {
+    await KshanDB.removeSnap(msg.id);
+    return failed(msg.error);
+  }
+  if (msg.frames) await KshanDB.trimFrames(msg.id, msg.frames);
   await KshanDB.putSnap({
     id: msg.id, mode: msg.mode, at: Date.now(),
     title: msg.title || "", url: msg.url || "", note: msg.note || "", crop: !!msg.crop
   });
   await KshanDB.prune();
-  await chrome.tabs.create({
-    url: chrome.runtime.getURL(`editor.html?new=1&id=${msg.id}`),
-    windowId: tab.windowId, index: tab.index + 1, openerTabId: tab.id
-  });
+  const url = chrome.runtime.getURL(`editor.html?new=1&id=${msg.id}`);
+  const windows = await chrome.windows.getAll({ windowTypes: ["normal"] });
+  if (windows.some((w) => w.id === tab.windowId)) {
+    return void await chrome.tabs.create({ url, windowId: tab.windowId, index: tab.index + 1, openerTabId: tab.id });
+  }
+  // App and pop-up windows have no tabs, so use an ordinary window.
+  const home = windows.find((w) => w.incognito === tab.incognito);
+  if (!home) return void await chrome.windows.create({ url, incognito: tab.incognito });
+  await chrome.tabs.create({ url, windowId: home.id });
+  await chrome.windows.update(home.id, { focused: true });
 }
 
 async function badge(text) {

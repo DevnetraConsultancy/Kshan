@@ -2,6 +2,23 @@
 
 All notable changes to Kshan. Dates are in YYYY-MM-DD.
 
+## 1.4.3 — 2026-12-25
+One sweep over every kind of page, window and key that had not been tested before.
+
+- Fixed: Area did nothing on PDF, SVG, XML and XHTML pages, and long snaps failed on XML pages.
+- Fixed: the right-click menu was missing over text boxes, videos and sound players.
+- Fixed: choosing an area closed the menu or list you wanted to snap.
+- Fixed: a block inside a scrolling panel could take in the header above it.
+- Fixed: a snap repeated rows when the window changed height, and mixed up columns when it changed width. It now adapts, or stops with a note.
+- Fixed: rows could repeat when a slow picture without a size arrived late.
+- Fixed: a double press, or a key held down, could end a long snap at once.
+- Fixed: Esc and Enter did nothing when the cursor was inside a frame.
+- Fixed: pictures of an unfinished snap stayed on the device until the browser restarted if its page was closed.
+- Fixed: a right click to leave the area picker also opened the page's menu.
+- Fixed: letter shortcuts did not work with a Bengali or other non-Latin keyboard.
+- Fixed in the editor: Esc while moving a mark left it halfway, Ctrl+S did not save while typing text, and the file menu had no arrow keys.
+- A PDF, or a page that scrolls inside a frame, now says that only the visible view was taken.
+
 ## 1.4.2 — 2026-12-25
 - Fixed: the right-click menu was missing in Incognito windows. All four snaps are there now, once Kshan is allowed in Incognito.
 

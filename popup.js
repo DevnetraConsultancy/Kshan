@@ -3,7 +3,10 @@
 const $ = (s) => document.querySelector(s);
 const buttons = [...document.querySelectorAll("[data-mode]")];
 
+let sent = false;
 async function snap(mode) {
+  if (sent) return;
+  sent = true;
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   const delay = Number($("[name=delay]:checked").value);
   await chrome.runtime.sendMessage({ type: "snap", mode, tabId: tab.id, delay });
@@ -13,7 +16,8 @@ async function snap(mode) {
 for (const b of buttons) b.onclick = () => snap(b.dataset.mode);
 addEventListener("keydown", (e) => {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
-  const b = buttons[Number(e.key) - 1];
+  // The place of the key counts too, for keyboards that type other digits.
+  const b = buttons[(Number(e.key) || Number(e.code.replace(/^(Digit|Numpad)/, ""))) - 1];
   if (b) b.click();
 });
 

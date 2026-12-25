@@ -21,16 +21,32 @@ const PAGES = {
   "/dialog": `<style>body{margin:0;background:#fff}dialog{width:300px;height:200px;background:#fa0;border:0}</style><dialog id="d"></dialog><script>d.showModal()</script>`,
   "/lazy": `<style>html{scroll-behavior:smooth}body{margin:0}section{height:400px;position:relative}img{position:absolute;left:0;top:0;width:200px;height:400px}b{position:absolute;left:250px;top:0;width:200px;height:400px;background:rgb(200,0,0);opacity:0;transition:opacity .4s}b.on{opacity:1}</style>${
     Array.from({ length: 12 }, (_, i) => `<section><img loading="lazy" src="/pic${i}.svg"><b></b></section>`).join("")}<script>const o=new IntersectionObserver((l)=>l.forEach((x)=>x.isIntersecting&&x.target.classList.add("on")));document.querySelectorAll("b").forEach((b)=>o.observe(b))</script>`,
-  "/csp": `<style>body{margin:0}</style>${ruler(200)}`
+  "/csp": `<style>body{margin:0}</style>${ruler(200)}`,
+  "/quirks": `<style>body{margin:0}</style>${ruler(300)}`,
+  "/body": `<style>html{height:100%;overflow:hidden}body{margin:0;height:100%;overflow:auto}</style>${ruler(300)}`,
+  "/rtl": `<html dir="rtl"><style>body{margin:0}.ruler{width:2000px}</style>${ruler(200)}`,
+  // Pictures without a size push the page down when they arrive.
+  "/unsized": `<style>body{margin:0}img{display:block}</style>${Array.from({ length: 6 }, (_, i) => `<div style="height:300px;background:rgb(${i},0,200)"></div><img loading="lazy" src="/slow${i}.svg">`).join("")}`,
+  "/endless": `<style>body{margin:0}</style><div style="height:90000px;background:linear-gradient(#fff,#08f)"></div>`,
+  "/menu": `<style>body{margin:0;height:3000px;background:#fff}#m{position:absolute;left:100px;top:100px;width:200px;height:150px;background:#0a0}#q{margin:0;border:0;padding:0;inset:auto;left:400px;top:100px;width:200px;height:150px;background:#a0a}</style>
+    <div id="m"></div><div id="q" popover></div><script>for(const k of ["pointerdown","mousedown","click","focusout"])document.addEventListener(k,(e)=>{if(e.target!==m)m.remove()});q.showPopover()</script>`,
+  "/framed": `<style>body{margin:0;height:3000px}</style><iframe id="f" srcdoc="<input id=i autofocus>" style="width:400px;height:200px"></iframe>`,
+  "/panelblock": `<style>body{margin:0;height:100vh;overflow:hidden;background:#fff}header{height:100px;background:#111}main{height:400px;width:600px;overflow:auto}#b{height:900px;width:300px;background:#08f}</style><header></header><main><div id="b"></div></main>`,
+  "/picture.svg": `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="3000"><rect width="400" height="3000" fill="#08f"/></svg>`,
+  "/page.xhtml": `<html xmlns="http://www.w3.org/1999/xhtml"><head><title>X</title></head><body style="margin:0"><div style="height:3000px;background:#08f">x</div></body></html>`,
+  "/feed.xml": `<?xml version="1.0"?><rss><a>${"<b>x</b>".repeat(300)}</a></rss>`,
+  "/plain.txt": "line\n".repeat(400),
+  "/file.pdf": `%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Count 1/Kids[3 0 R]>>endobj 3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 300 900]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF`
 };
+const TYPES = { svg: "image/svg+xml", xhtml: "application/xhtml+xml", xml: "text/xml", txt: "text/plain", pdf: "application/pdf" };
 
 (async () => {
   const server = http.createServer((q, r) => {
-    if (q.url.startsWith("/pic")) return setTimeout(() => r.writeHead(200, { "content-type": "image/svg+xml" }).end('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="400"><rect width="200" height="400" fill="green"/></svg>'), 300);
+    if (q.url === "/pic1.svg" || q.url.startsWith("/slow") || /^\/pic\d/.test(q.url)) return setTimeout(() => r.writeHead(200, { "content-type": "image/svg+xml" }).end('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="400"><rect width="200" height="400" fill="green"/></svg>'), q.url.startsWith("/slow") ? 1300 : 300);
     const body = PAGES[q.url];
-    const headers = { "content-type": "text/html" };
+    const type = TYPES[q.url.split(".")[1]], headers = { "content-type": type || "text/html" };
     if (q.url === "/csp") headers["content-security-policy"] = "default-src 'none'; style-src 'unsafe-inline'; require-trusted-types-for 'script'";
-    r.writeHead(body ? 200 : 204, headers).end(body ? `<!doctype html><title>Test ${q.url}</title>${body}` : "");
+    r.writeHead(body ? 200 : 204, headers).end(!body || type ? body : `${q.url === "/quirks" ? "" : "<!doctype html>"}<title>Test ${q.url}</title>${body}`);
   }).listen(0);
   const site = `http://127.0.0.1:${server.address().port}`;
   let failed = 0, passed = 0;
@@ -261,6 +277,111 @@ const crop = await ed.evaluate(() => [doc.crop.w, doc.crop.h]); assert.deepEqual
         for (let i = 0; i < 4; i++) { await ed.keyboard.press("0"); await ed.waitForTimeout(40); }
         await ed.mouse.move(500, 400); await ed.keyboard.down("Control"); for (let i = 0; i < 12; i++) await ed.mouse.wheel(0, i < 6 ? -200 : 200); await ed.keyboard.up("Control"); await ed.waitForTimeout(100);
       }
+    });
+
+    // ---------- Unusual pages ----------
+    const picker = (p) => p.waitForSelector("[data-kshan]", { state: "attached" }).then(() => p.waitForTimeout(150));
+    const color = (ed, x, y) => ed.evaluate(([x, y]) => [...base.getContext("2d").getImageData(x, y, 1, 1).data].slice(0, 3).join(), [x, y]);
+    const stored = () => sw.evaluate(() => new Promise((r) => { const q = indexedDB.open("kshan"); q.onsuccess = () => { const g = q.result.transaction("frames").objectStore("frames").getAllKeys(); g.onsuccess = () => { r(new Set(g.result.map((k) => k[0])).size); q.result.close(); }; }; }));
+    for (const [url, count] of [["/quirks", 300], ["/body", 300], ["/rtl", 200]]) await test(`full page: ${url}`, async () => {
+      const p = await visit(url); const e = editor(); await press(p, "full"); const ed = await e; const r = await result(ed);
+      near(r.h, px(count * 10), 2, "height"); inOrder(await rows(ed, px(100), 0, count, 10 * dpr)); if (url === "/rtl") near(r.w, px(2000), 2, "width");
+    });
+    await test("pictures without a size do not repeat or cut rows", async () => {
+      const p = await visit("/unsized"); const e = editor(); await press(p, "full"); const ed = await e; const r = await result(ed);
+      near(r.h, px(6 * 700), 2, "height"); const got = []; for (let i = 0; i < 6; i++) got.push(await color(ed, px(100), px(i * 700 + 150)), await color(ed, px(100), px(i * 700 + 500)));
+      assert.deepEqual(got, Array.from({ length: 6 }, (_, i) => [`${i},0,200`, "0,128,0"]).flat());
+    });
+    if (dpr === 1) await test("a page taller than the limit stops with a note", async () => {
+      const p = await visit("/endless"); const e = ctx.waitForEvent("page", { predicate: (x) => x.url().includes("editor.html"), timeout: 120000 }); await press(p, "full"); const ed = await e; const r = await result(ed);
+      assert.equal(r.h, 60000); assert.match(r.note, /very long/); await until(ed, () => $("#copy").textContent === "Copied");
+    });
+    for (const url of ["/picture.svg", "/page.xhtml", "/feed.xml", "/plain.txt", "/file.pdf", "/pic1.svg"]) await test(`every snap answers on ${url}`, async () => {
+      for (const mode of ["visible", "full", "scroll", "area"]) {
+        const p = await visit(url); await p.waitForTimeout(url === "/file.pdf" ? 1200 : 100); const e = editor(); e.catch(() => {}); await press(p, mode);
+        if (mode === "scroll") { await p.waitForTimeout(1200); await p.keyboard.press("Enter").catch(() => {}); }
+        if (mode === "area") { await p.waitForTimeout(700); await p.keyboard.press("Enter").catch(() => {}); }
+        const ed = await e.catch(() => { throw new Error(`${mode} gave nothing`); }); const r = await result(ed); assert.ok(r.w > 100 && r.h > 100, `${mode} ${r.w}x${r.h}`); if (process.env.TALK) console.log("       ", url, mode, r.w, r.h, r.note); await ed.close(); await p.close();
+      }
+    });
+    await test("a block inside a panel is cut at the panel, not over the header", async () => {
+      const p = await visit("/panelblock"); await p.evaluate(() => document.querySelector("main").scrollTo(0, 200)); const e = editor(); await press(p, "area"); await picker(p);
+      await p.mouse.move(100, 300); await p.waitForTimeout(200); await p.mouse.click(100, 300); const ed = await e; const r = await result(ed); near(r.h, px(400), 1, "height"); assert.equal(await color(ed, 5, 5), "0,136,255");
+    });
+    // ---------- Around the page ----------
+    await test("open menus stay open while an area is chosen", async () => {
+      for (const [x, want] of [[200, "0,170,0"], [500, "170,0,170"]]) {
+        const p = await visit("/menu"); const e = editor(); await press(p, "area"); await picker(p); await p.mouse.move(x - 5, 170); await p.waitForTimeout(200); await p.mouse.click(x, 175);
+        const ed = await e; const r = await result(ed); near(r.w, px(200), 1, "width"); assert.equal(await color(ed, px(50), px(50)), want); await ed.close(); await p.close();
+      }
+    });
+    await test("keys work when the cursor was inside a frame", async () => {
+      const p = await visit("/framed"); await p.frames()[1].focus("#i"); await press(p, "area"); await picker(p); await p.keyboard.press("Escape"); await p.waitForTimeout(300);
+      assert.equal(await p.locator("[data-kshan]").count(), 0); assert.equal(await p.evaluate(() => document.activeElement.id), "f");
+    });
+    await test("a double press or a held Enter does not cut a snap short", async () => {
+      const p = await visit("/long"); const e = editor(); await press(p, "full");
+      await sw.evaluate(async () => { const [t] = await chrome.tabs.query({ active: true, lastFocusedWindow: true }); snap("full", t); });
+      for (let i = 0; i < 40; i++) { await p.evaluate(() => dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", repeat: true, cancelable: true }))); await p.waitForTimeout(40); }
+      const r = await result(await e); near(r.h, px(4050), 1, "height");
+    });
+    await test("right button closes the picker without a menu", async () => {
+      const p = await visit("/block"); await p.evaluate(() => addEventListener("contextmenu", (e) => { window.menus = (window.menus || 0) + !e.defaultPrevented; })); await press(p, "area"); await picker(p); await p.mouse.click(300, 300, { button: "right" }); await p.waitForTimeout(300);
+      assert.equal(await p.locator("[data-kshan]").count(), 0); assert.ok(!(await p.evaluate(() => window.menus)));
+    });
+    await test("the buttons on the bar: Stop and Keep, and Cancel", async () => {
+      const spot = async (p, dx) => { const w = await p.evaluate(() => innerWidth); await p.waitForTimeout(1600); await p.mouse.click(w / 2 + dx, 30); };
+      const p = await visit("/feed"); let clicks = 0; await p.exposeFunction("clicked", () => clicks++); await p.evaluate(() => document.addEventListener("click", () => clicked())); const e = editor(); await press(p, "scroll"); await spot(p, 60); const r = await result(await e); assert.ok(r.h > px(800)); assert.equal(clicks, 0, "the page must not see the click");
+      const q = await visit("/feed"); await press(q, "scroll"); await spot(q, 145); await q.waitForTimeout(1200); assert.equal(await q.locator("[data-kshan]").count(), 0); assert.equal(ctx.pages().filter((x) => x.url().includes("editor.html")).length, 1);
+    });
+    await test("the window changes size during a snap", async () => {
+      const p = await visit("/long"); const s = await ctx.newCDPSession(p), { windowId } = await s.send("Browser.getWindowForTarget"); const e = editor(); await press(p, "full"); await p.waitForTimeout(1300);
+      await s.send("Browser.setWindowBounds", { windowId, bounds: { width: 1200, height: 560 } }); const ed = await e; const r = await result(ed); await s.send("Browser.setWindowBounds", { windowId, bounds: { width: 1200, height: 800 } });
+      near(r.h, px(4050), 1, "height"); inOrder(await rows(ed, px(300), px(50), 400, 10 * dpr)); await ed.close();
+      const f = editor(); await press(p, "full"); await p.waitForTimeout(1300); await s.send("Browser.setWindowBounds", { windowId, bounds: { width: 900, height: 800 } }); const cut = await f; const c = await result(cut); await s.send("Browser.setWindowBounds", { windowId, bounds: { width: 1200, height: 800 } });
+      assert.match(c.note, /changed size/); inOrder(await rows(cut, px(300), px(50), Math.floor((c.h - px(50)) / (10 * dpr)), 10 * dpr));
+    });
+    await test("closing or leaving the page during a snap leaves nothing behind", async () => {
+      const before = await stored();
+      const p = await visit("/long"); await press(p, "full"); await p.waitForTimeout(1300); await p.close(); await admin.waitForTimeout(800); assert.equal(await stored(), before, "closed");
+      const q = await visit("/long"); await press(q, "full"); await q.waitForTimeout(1300); await q.goto(site + "/short"); await q.waitForTimeout(800); assert.equal(await stored(), before, "left");
+      errors.length = 0; await sw.evaluate(() => chrome.action.setBadgeText({ text: "" }));
+    });
+    await test("a snap from a window without tabs still opens the editor", async () => {
+      const next = ctx.waitForEvent("page"); await sw.evaluate((url) => chrome.windows.create({ url, type: "popup", width: 800, height: 600 }), site + "/long"); const p = await next; await p.waitForLoadState(); await p.waitForTimeout(500);
+      const e = editor(); await sw.evaluate(async () => {
+        const w = (await chrome.windows.getAll({ populate: true })).find((x) => x.type === "popup"), c = new OffscreenCanvas(400, 300); c.getContext("2d"); const blob = await c.convertToBlob();
+        await KshanDB.putFrame({ id: "pop", seq: 0, blob }); await finish(w.tabs[0], { id: "pop", mode: "visible" });
+      }); const r = await result(await e); assert.equal(r.w, 400);
+    });
+    await test("the wait counts on the tab it began on", async () => {
+      const p = await visit("/block"); const e = editor(); await press(p, "visible", 3); const o = await visit("/short"); await o.bringToFront(); await o.waitForTimeout(3600); await p.bringToFront(); const ed = await e; await result(ed); assert.equal(await color(ed, px(200), px(200)), "0,136,255");
+    });
+    await test("the editor itself can be snapped", async () => {
+      const p = await visit("/short"); const e = editor(); await press(p, "visible"); const ed = await e; await result(ed); const f = editor(); await press(ed, "full"); const r = await result(await f); assert.ok(r.w > 300);
+    });
+    // ---------- Editor ----------
+    await test("editor: keys of a Bengali keyboard", async () => {
+      const p = await visit("/short"); const e = editor(); await press(p, "visible"); const ed = await e; await result(ed);
+      const key = (key, code, ctrlKey) => ed.evaluate(([key, code, ctrlKey]) => dispatchEvent(new KeyboardEvent("keydown", { key, code, ctrlKey, cancelable: true })), [key, code, !!ctrlKey]);
+      await key("\u09f0", "KeyR"); assert.equal(await ed.evaluate(() => tool), "box"); await ed.mouse.move(300, 300); await ed.mouse.down(); await ed.mouse.move(400, 400, { steps: 3 }); await ed.mouse.up(); assert.equal(await ed.evaluate(() => doc.marks.length), 1);
+      await key("\u0983", "KeyZ", true); assert.equal(await ed.evaluate(() => doc.marks.length), 0);
+      const pop = await ctx.newPage(); await pop.goto(`chrome-extension://${ext}/popup.html`); assert.equal(await pop.evaluate(() => new Promise((r) => { buttons[2].onclick = () => r("full"); dispatchEvent(new KeyboardEvent("keydown", { key: "\u09e9", code: "Digit3" })); setTimeout(() => r("nothing"), 300); })), "full");
+    });
+    await test("editor: Escape puts a dragged mark back; Ctrl+S saves while typing", async () => {
+      const p = await visit("/short"); const e = editor(); await press(p, "visible"); const ed = await e; await result(ed); await ed.bringToFront();
+      await ed.keyboard.press("n"); await ed.mouse.click(400, 300); await ed.keyboard.press("v"); const was = await ed.evaluate(() => doc.marks[0].x); await ed.mouse.move(400, 300); await ed.mouse.down(); await ed.mouse.move(500, 350, { steps: 3 }); await ed.keyboard.press("Escape"); await ed.mouse.up(); assert.equal(await ed.evaluate(() => doc.marks[0].x), was);
+      await ed.keyboard.press("t"); await ed.mouse.click(300, 400); await ed.waitForSelector(".typing:focus"); await ed.keyboard.type("Hi"); const d = ed.waitForEvent("download", { timeout: 4000 }); await ed.keyboard.press("Control+s"); await d; assert.equal(await ed.evaluate(() => doc.marks[1].text), "Hi");
+    });
+    await test("editor: file menu by keyboard, and Delete This Snap", async () => {
+      const p = await visit("/short"); const e = editor(); await press(p, "visible"); const ed = await e; await result(ed); await ed.bringToFront();
+      await ed.click("#more"); await ed.keyboard.press("ArrowDown"); await ed.keyboard.press("ArrowDown"); assert.equal(await ed.evaluate(() => document.activeElement.dataset.save), "pdf"); await ed.keyboard.press("Escape"); assert.equal(await ed.evaluate(() => document.activeElement.id), "more");
+      const gone = ed.waitForEvent("close"); await ed.click("#discard"); await gone; assert.equal(await stored(), 0);
+    });
+    await test("switches: only save, and neither", async () => {
+      const set = (o) => sw.evaluate((o) => chrome.storage.local.set(o), o);
+      await set({ autoCopy: false, autoSave: true }); let p = await visit("/short"); let e = editor(); const file = new Promise((r) => ctx.on("page", (x) => x.on("download", r))); await press(p, "visible"); let ed = await e; await result(ed); assert.match((await file).suggestedFilename(), /\.png$/); await until(ed, () => $("#toast").textContent === "Saved to Downloads"); assert.equal(await ed.evaluate(() => $("#copy").textContent), "Copy"); await ed.close();
+      await set({ autoCopy: false, autoSave: false }); e = editor(); await press(p, "visible"); ed = await e; await result(ed); await ed.waitForTimeout(400); assert.equal(await ed.evaluate(() => $("#toast").textContent + $("#copy").textContent), "Copy"); await set({ autoCopy: true });
     });
     await test("the extension's Errors page is empty after everything above", async () => { assert.deepEqual(await reported(), []); });
     await test("the right-click menu is there in Incognito too", async () => {

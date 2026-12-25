@@ -34,6 +34,9 @@ const KshanDB = (() => {
   const listSnaps = async () =>
     (await run("snaps", "readonly", (s) => s.getAll())).sort((a, b) => b.at - a.at);
 
+  // Drops frames that a snap took but did not use.
+  const trimFrames = (id, count) => run("frames", "readwrite", (s) => s.delete(IDBKeyRange.bound([id, count], [id, Infinity])));
+
   async function removeSnap(id) {
     await run("frames", "readwrite", (s) => s.delete(framesOf(id)));
     await run("snaps", "readwrite", (s) => s.delete(id));
@@ -51,5 +54,5 @@ const KshanDB = (() => {
     for (const id of new Set(keys.map((k) => k[0]))) if (!known.has(id)) await removeSnap(id);
   }
 
-  return { putSnap, getSnap, putFrame, getFrames, listSnaps, removeSnap, prune, sweepOrphans };
+  return { putSnap, getSnap, putFrame, getFrames, trimFrames, listSnaps, removeSnap, prune, sweepOrphans };
 })();

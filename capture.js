@@ -48,17 +48,23 @@ globalThis.__kshan ??= (() => {
 
   // ---------- Overlay ----------
   function overlay(html) {
-    const host = document.createElement("div");
+    const host = document.createElementNS("http://www.w3.org/1999/xhtml", "div");
     host.setAttribute("data-kshan", "");
     const root = host.attachShadow({ mode: "closed" });
     const sheet = new CSSStyleSheet();
     sheet.replaceSync(CSS);
     root.adoptedStyleSheets = [sheet];
-    root.innerHTML = html;
-    // A modal dialog makes everything outside it inert, so join it when one is open.
-    let home = document.documentElement;
-    try { home = [...document.querySelectorAll("dialog:modal")].pop() || home; } catch {}
-    home.append(host);
+    // Parsed as HTML on its own, because an XML page would read it by stricter rules.
+    root.append(...new DOMParser().parseFromString(html, "text/html").body.childNodes);
+    // Menus close on a press or a lost focus outside them, so the page must not notice either.
+    for (const type of ["pointerdown", "pointerup", "mousedown", "mouseup", "click", "dblclick", "auxclick", "contextmenu"]) {
+      host.addEventListener(type, (e) => { e.stopPropagation(); if (type === "mousedown") e.preventDefault(); });
+    }
+    // A modal dialog makes everything outside it inert, and an open popover closes on a press
+    // outside it, so join the one that is open.
+    const open = (s) => { try { return [...document.querySelectorAll(s)].pop(); } catch {} };
+    const dialog = open("dialog:modal"), popover = open(":popover-open");
+    (popover && (!dialog || dialog.contains(popover)) ? popover : dialog || document.documentElement).append(host);
     try { host.popover = "manual"; host.showPopover(); } catch {}
     return { host, $: (s) => root.querySelector(s), remove: () => host.remove() };
   }
@@ -66,8 +72,14 @@ globalThis.__kshan ??= (() => {
   // Take keys and scrolling away from the page while Kshan is working.
   function hold(onKey, blockWheel) {
     const stop = new AbortController();
+    // Keys pressed inside a frame never reach this page, so take the focus back meanwhile.
+    let at = document.activeElement;
+    while (at?.shadowRoot?.activeElement) at = at.shadowRoot.activeElement;
+    const framed = /^(i?frame|embed|object)$/i.test(at?.localName);
+    if (framed) { at.blur(); focus(); }
     const key = (e) => {
-      if (onKey(e)) { e.preventDefault(); e.stopImmediatePropagation(); }
+      // A key still held down from starting the snap must not end it.
+      if (e.repeat || onKey(e)) { e.preventDefault(); e.stopImmediatePropagation(); }
     };
     addEventListener("keydown", key, { capture: true, signal: stop.signal });
     if (blockWheel) {
@@ -75,7 +87,7 @@ globalThis.__kshan ??= (() => {
         addEventListener(type, (e) => e.preventDefault(), { capture: true, passive: false, signal: stop.signal });
       }
     }
-    return () => stop.abort();
+    return () => { stop.abort(); if (framed) at.focus({ preventScroll: true }); };
   }
 
   // ---------- Finding things on the page ----------
@@ -190,17 +202,18 @@ globalThis.__kshan ??= (() => {
     };
   }
 
-  // Give pictures in view a moment to load.
+  // Give pictures in view a moment to load. One without a size would push the page down later.
   async function settle(job) {
     await paint();
-    const until = Date.now() + 1500;
+    const began = Date.now(), until = began + Math.min(3000, job.patience);
     const v = viewport();
     const waiting = () => [...document.images].some((img) => {
       if (img.complete) return false;
       const r = img.getBoundingClientRect();
-      return r.width > 1 && r.bottom > 0 && r.top < v.h;
+      return img.getClientRects().length && r.bottom >= 0 && r.top < v.h;
     });
     while (!job.stop && Date.now() < until && waiting()) await sleep(100);
+    job.patience -= Date.now() - began;
     await paint();
   }
 
@@ -266,7 +279,8 @@ globalThis.__kshan ??= (() => {
     let ui, limit = MAX_SIDE;
     try {
       if (!isPage(scroller)) scroller.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
-      const g = await measure(scroller);
+      let g = await measure(scroller);
+      const unit = devicePixelRatio;
       if (g.w < 1 || g.h < 1) throw new Error("This part of the page is not in view");
       const rowNow = () => px(scroller.scrollTop) + g.offY;
       const colNow = () => px(scroller.scrollLeft) + g.offX;
@@ -289,7 +303,20 @@ globalThis.__kshan ??= (() => {
         }
       };
 
-      for (let n = 0; !n || !(job.stop || await finished()); n++) {
+      // The window can change size meanwhile. A new height only changes the step; a new width
+      // moves everything on the page, so the snap ends with what it has.
+      const moved = async () => {
+        const now = await measure(scroller);
+        if (now.w !== g.w || now.x !== g.x || devicePixelRatio !== unit) {
+          job.note = "The window changed size, so the snap stops there";
+          return "wide";
+        }
+        const same = now.h === g.h && now.y === g.y && now.offY === g.offY;
+        g = now;
+        return same ? "" : "high";
+      };
+
+      rows: for (let n = 0; !n || !(job.stop || await finished()); n++) {
         const top = (n ? filled - Math.min(px(OVERLAP), Math.floor(g.h / 2)) : from) - g.offY;
         let bottom = 0, start = 0, right = 0;
         for (let c = 0; ; c++) {
@@ -297,6 +324,7 @@ globalThis.__kshan ??= (() => {
           stageSet.tidy({ first: !n && !c, keepSticky: !n && asSeen });
           await settle(job);
           if (n || c) stageSet.tidy({ first: false });
+          if ((n || c) && await moved() === "wide") break rows;
           const T = rowNow(), L = colNow();
           if (!c) {
             if (!n) x0 = L;
@@ -313,6 +341,13 @@ globalThis.__kshan ??= (() => {
             dx: colStart - x0, dy: start - from
           });
           if (!ok) return;
+          const change = await moved();
+          if (change) {
+            job.seq--;             // The size changed while the picture was taken: leave it out.
+            if (change === "wide") break rows;
+            c = -1;
+            continue;
+          }
           right = colEnd;
           if (!wide || atRight(scroller) || right >= x0 + MAX_WIDE) break;
         }
@@ -353,6 +388,22 @@ globalThis.__kshan ??= (() => {
     el.style.width = `${r.w}px`;
     el.style.height = `${r.h}px`;
   };
+
+  // The part of a block that its scroll panels let through.
+  function cut(el, { left, top, right, bottom }) {
+    let how = getComputedStyle(el).position;
+    for (let n = el.parentNode || el.host; n && how !== "fixed"; n = n.parentNode || n.host) {
+      if (n.nodeType !== 1 || n === document.body || n === document.documentElement) continue;
+      const st = getComputedStyle(n);
+      if (how === "absolute" && st.position === "static") continue;
+      how = st.position;
+      if (st.overflowX === "visible" && st.overflowY === "visible") continue;
+      const r = n.getBoundingClientRect(), x = r.left + n.clientLeft, y = r.top + n.clientTop;
+      left = Math.max(left, x); right = Math.min(right, x + n.clientWidth);
+      top = Math.max(top, y); bottom = Math.min(bottom, y + n.clientHeight);
+    }
+    return { left, top, right, bottom };
+  }
 
   // Drag for any area, or click the highlighted block. Resolves to page coordinates.
   function pickArea(job) {
@@ -402,8 +453,9 @@ globalThis.__kshan ??= (() => {
         cover.style.pointerEvents = "";
         const r = (el || document.documentElement).getBoundingClientRect();
         const v = viewport();
-        const x = Math.max(0, r.left), y = r.top + scrollY;
-        target = { x: x + scrollX, y: Math.max(0, y), w: Math.min(v.w, r.right) - x, h: r.bottom + scrollY - Math.max(0, y) };
+        const c = el ? cut(el, r) : r;
+        const x = Math.max(0, c.left), y = c.top + scrollY;
+        target = { x: x + scrollX, y: Math.max(0, y), w: Math.min(v.w, c.right) - x, h: c.bottom + scrollY - Math.max(0, y) };
         show(target);
       };
       // Dragging to the edge scrolls the page, so an area can be taller than the screen.
@@ -430,7 +482,7 @@ globalThis.__kshan ??= (() => {
         }
       });
       cover.addEventListener("pointerdown", (e) => {
-        if (e.button) return finish(null);
+        if (e.button) return;
         mouse = { x: e.clientX, y: e.clientY };
         hover();
         from = { x: e.clientX + scrollX, y: e.clientY + scrollY };
@@ -446,7 +498,7 @@ globalThis.__kshan ??= (() => {
         raf = 0;
         from = null;
       });
-      cover.addEventListener("contextmenu", (e) => e.preventDefault());
+      cover.addEventListener("contextmenu", (e) => { e.preventDefault(); finish(null); });
       addEventListener("scroll", hover, { passive: true, signal: job.signal });
     });
   }
@@ -489,6 +541,17 @@ globalThis.__kshan ??= (() => {
     await shoot(job, { ...r, dx: 0, dy: 0 });
   };
 
+  // Nothing here scrolls. Say so when the rest may be inside a frame that Kshan cannot scroll.
+  const whole = async (job) => {
+    const v = viewport();
+    const framed = [...document.querySelectorAll("iframe,frame,embed,object")].some((el) => {
+      const r = el.getBoundingClientRect();
+      return r.width * r.height > v.w * v.h * 0.5;
+    });
+    if (framed) job.note = "Kshan cannot scroll inside this page, so only the visible view was snapped";
+    await single(job);
+  };
+
   const modes = {
     visible: (job) => single(job),
 
@@ -509,13 +572,13 @@ globalThis.__kshan ??= (() => {
       // Apps often scroll an inner panel instead of the page; take the biggest one.
       const size = (el) => { const f = frameOf(el); return f.w * f.h; };
       const scroller = areas.find(isPage) || areas.sort((a, b) => size(b) - size(a))[0] || (scrollsSideways(page()) && page());
-      if (!scroller) return single(job);
+      if (!scroller) return whole(job);
       await sweep(job, { scroller, across: true, follow: "full" });
     },
 
     async scroll(job) {
       const areas = scrollAreas();
-      if (!areas.length) return single(job);
+      if (!areas.length) return whole(job);
       const scroller = areas.length > 1 ? await pickScroller(job, areas) : areas[0];
       if (!scroller) return;
       await paint();
@@ -526,6 +589,7 @@ globalThis.__kshan ??= (() => {
   async function start(mode) {
     // Starting again while a snap is running means "that is enough".
     if (active) {
+      if (Date.now() - active.at < 700) return; // A double press, not a wish to stop.
       active.stop = "keep";
       active.abort?.();
       return;
@@ -533,12 +597,16 @@ globalThis.__kshan ??= (() => {
     const life = new AbortController();
     // crypto.randomUUID does not exist on http pages.
     const id = Array.from(crypto.getRandomValues(new Uint32Array(4)), (n) => n.toString(36)).join("");
-    const job = active = { id, seq: 0, stop: "", note: "", signal: life.signal };
+    const job = active = { id, seq: 0, stop: "", note: "", patience: 8000, at: Date.now(), signal: life.signal };
     const info = { id: job.id, mode, title: document.title, url: location.href };
+    // While this line is open the worker knows the page is still here. It clears up if it drops.
+    let line;
+    const connect = () => { try { line = chrome.runtime.connect({ name: job.id }); line.onDisconnect.addListener(connect); } catch {} };
+    connect();
     try {
       await modes[mode](job);
       if (job.seq && job.stop !== "cancel") {
-        await chrome.runtime.sendMessage({ type: "done", ...info, note: job.note });
+        await chrome.runtime.sendMessage({ type: "done", ...info, note: job.note, frames: job.seq });
       } else {
         await chrome.runtime.sendMessage({ type: "cancel", id: job.id });
       }
@@ -546,6 +614,7 @@ globalThis.__kshan ??= (() => {
       chrome.runtime.sendMessage({ type: "done", ...info, error: String(e?.message || e) }).catch(() => {});
     } finally {
       life.abort();
+      line?.disconnect();
       active = null;
     }
   }

@@ -65,6 +65,7 @@ async function load() {
   history.replaceState(null, "", `?id=${id}`);
   syncDock();
   refit();
+  view.focus({ preventScroll: true }); // So the arrow and page keys scroll.
   if (fresh) await firstRun();
 }
 
@@ -81,7 +82,7 @@ async function firstRun() {
   // A protected page still needs its area chosen, so wait for the crop.
   if (!snap.crop) {
     if (prefs.autoCopy && await copy(true)) said.push("Copied");
-    if (prefs.autoSave) { await save("png", true); said.push("Saved"); }
+    if (prefs.autoSave && await save("png", true)) said.push("Saved");
   }
   const done = said.length ? `${said.join(" and ")}. ` : "";
   if (snap.note) toast(done + snap.note, 6000);
@@ -314,7 +315,7 @@ function change(next) {
   changed();
 }
 function step(from, to) {
-  if (!from.length) return;
+  if (!from.length || draft) return;
   to.push(doc);
   doc = from.pop();
   picked = -1;
@@ -408,11 +409,12 @@ function drop() {
   paint();
 }
 stage.addEventListener("pointerup", drop);
-stage.addEventListener("pointercancel", () => {
+stage.addEventListener("pointercancel", abandon);
+function abandon() {
   if (draft?.t === "drag") doc = draft.before;
   draft = null;
   paint();
-});
+}
 
 // The first crop on a protected page completes the area snap, so finish it like any other.
 async function finishArea() {
@@ -434,7 +436,8 @@ function openText(mark, at) {
   placeText();
   el.onkeydown = (e) => {
     e.stopPropagation();
-    if (e.key === "Escape" || (e.key === "Enter" && !e.shiftKey && !e.isComposing)) { e.preventDefault(); commitText(); }
+    if ((e.ctrlKey || e.metaKey) && keyOf(e) === "s") { e.preventDefault(); save("png"); }
+    else if (e.key === "Escape" || (e.key === "Enter" && !e.shiftKey && !e.isComposing)) { e.preventDefault(); commitText(); }
   };
   el.onblur = commitText;
   requestAnimationFrame(() => el.focus());
@@ -504,6 +507,7 @@ async function save(type, quiet) {
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 60000);
     if (!quiet) toast(`${type.toUpperCase()} saved to Downloads`);
+    return true;
   } catch (e) {
     console.debug("Kshan:", e);
     toast("The file could not be made. Crop the snap and try again.");
@@ -512,14 +516,14 @@ async function save(type, quiet) {
 
 async function copy(quiet) {
   commitText();
-  const button = $("#copy");
+  const button = $("#copy"), was = doc;
   try {
     if (!document.hasFocus()) {
       await Promise.race([new Promise((r) => addEventListener("focus", r, { once: true })), new Promise((r) => setTimeout(r, 3000))]);
     }
     const blob = await flatten().convertToBlob({ type: "image/png" });
     await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
-    button.textContent = "Copied";
+    if (doc === was) button.textContent = "Copied";
     if (!quiet) toast("Copied. Paste it anywhere.");
     return true;
   } catch (e) {
@@ -602,16 +606,28 @@ $("#more").onclick = (e) => { e.stopPropagation(); showMenu(menu.hidden); };
 menu.onclick = (e) => { const b = e.target.closest("[data-save]"); if (b) { showMenu(false); save(b.dataset.save); } };
 addEventListener("pointerdown", (e) => { if (!e.target.closest(".split")) showMenu(false); });
 
+menu.onkeydown = (e) => {
+  const by = { ArrowDown: 1, ArrowUp: -1 }[e.key], all = [...menu.children];
+  if (by) { e.preventDefault(); all.at((all.indexOf(document.activeElement) + by) % all.length).focus(); }
+  else if (e.key === "Escape") { e.stopPropagation(); showMenu(false); $("#more").focus(); }
+};
+
+// Keyboards for other scripts, such as Bengali, type other letters, so go by the place of the key.
+function keyOf(e) {
+  return (/^[ -~]+$/.test(e.key) && e.key !== "Process" ? e.key : e.code.replace(/^(Key|Digit|Numpad)/, "")).toLowerCase();
+}
+
 addEventListener("keydown", (e) => {
   if (!base) return;
-  const key = e.key.toLowerCase();
+  const key = keyOf(e);
   if (e.ctrlKey || e.metaKey) {
     const act = { c: () => copy(), s: () => save("png"), z: () => (e.shiftKey ? step(future, past) : step(past, future)), y: () => step(future, past) }[key];
     if (act) { e.preventDefault(); act(); }
     return;
   }
   if (e.altKey) return;
-  if (key === "escape") { draft = null; picked = -1; showMenu(false); paint(); }
+  if (key === "escape") { abandon(); picked = -1; showMenu(false); paint(); }
+  else if (draft) return;
   else if ((key === "delete" || key === "backspace") && doc.marks[picked]) {
     const at = picked;
     picked = -1;

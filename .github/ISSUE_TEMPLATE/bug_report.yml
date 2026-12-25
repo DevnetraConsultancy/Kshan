@@ -33,7 +33,7 @@ body:
     attributes:
       label: Kshan version
       description: Shown on Kshan's card in chrome://extensions
-      placeholder: "1.4.2"
+      placeholder: "1.4.3"
     validations:
       required: true
   - type: input

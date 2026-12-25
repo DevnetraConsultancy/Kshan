@@ -191,7 +191,7 @@ A screenshot tool that loses one line is worse than none. So Kshan is tested on 
 | Check | How much |
 | --- | --- |
 | Pixel audit | 72 snaps at 100, 125, 150 and 200% screen scale, and at three page zooms |
-| End-to-end tests | 25 tests, run in a real Chromium at each scale |
+| End-to-end tests | 51 tests, run in a real Chromium at each scale |
 
 ## FAQ
 
@@ -207,7 +207,7 @@ A screenshot tool that loses one line is worse than none. So Kshan is tested on 
 
 <details>
 <summary><b>Why can I only snap the visible view on some pages?</b></summary>
-<br>Chrome does not let extensions scroll its own pages, such as settings and the Chrome Web Store.
+<br>Chrome does not let extensions scroll its own pages, such as settings and the Chrome Web Store. PDF files, and pages that scroll inside a frame, cannot be scrolled either. Kshan tells you when this happens.
 </details>
 
 <details>
