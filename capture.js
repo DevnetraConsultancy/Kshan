@@ -28,8 +28,7 @@ globalThis.__kshan ??= (() => {
     .pill{position:fixed;left:50%;top:8px;transform:translateX(-50%);height:44px;display:flex;align-items:center;gap:10px;
       padding:0 7px 0 8px;border-radius:16px;box-shadow:inset 0 1px 0 #ffffff59,inset 0 0 12px #ffffff12,0 4px 12px #00000059;pointer-events:auto;overflow:hidden}
     .pill.low{top:auto;bottom:24px;pointer-events:none;padding-right:14px}
-    .mark{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#000;border:1px solid #ffffff29;
-      font:800 12px/1 Arial,Helvetica,sans-serif;letter-spacing:-.6px;color:#fff}
+    .mark{flex:none;width:28px;height:28px;border-radius:22%;box-shadow:0 0 0 1px #ffffff33}
     .text{min-width:96px}
     kbd{font:600 11px/1 inherit;font-family:inherit;color:#d3d6dd;border:1px solid #ffffff2b;border-radius:5px;padding:3px 5px;margin-right:5px}
     .hint{color:#d3d6dd;font-weight:500}
@@ -39,6 +38,8 @@ globalThis.__kshan ??= (() => {
     .drop{color:#d3d6dd;padding:0 8px}.drop:hover{color:#fff}
     .bar{position:absolute;left:0;bottom:0;height:2px;background:#b9f27c;width:0;transition:width .3s}
     @media (prefers-reduced-motion:reduce){*{transition:none!important}}`;
+
+  const LOGO = `<svg class="mark" viewBox="0 0 128 128"><rect width="128" height="128" rx="28"/><path fill="#fff" d="M29.6 86H38.5V73.5L44.3 67.1L56.7 86H67.3L50.5 61.2L66.8 42.3H55.9L45.2 54.9C42.3 58.4 40.3 61.2 38.4 64.2L38.5 54.3V42.3H29.6ZM85.5 86.6C94.1 86.6 100.2 82.3 100.2 75.9C100.2 71.2 97.1 68.3 90.8 67L84.9 65.9C81.8 65.2 80.7 64.1 80.7 62.4C80.7 60.5 82.9 59.1 85.8 59.1C89 59.1 90.8 60.7 91.5 62.9L99.3 61.6C98.1 56.2 93.4 52.8 85.7 52.8C77.4 52.8 71.9 56.7 71.9 63C71.9 67.9 75 71 81.3 72.3L87 73.5C89.9 74 91.2 75.1 91.2 76.8C91.2 78.8 89.1 80.2 85.8 80.2C82.2 80.2 80.1 78.7 79.2 75.6L71.1 77C72.2 83.1 77.6 86.6 85.5 86.6Z"/></svg>`; // icons/logo.svg
 
   let active = null;
 
@@ -262,7 +263,7 @@ globalThis.__kshan ??= (() => {
   }
 
   function progress(job) {
-    const ui = overlay(`<div class="pill" role="status"><span class="mark">Ks</span><span class="text"></span>
+    const ui = overlay(`<div class="pill" role="status">${LOGO}<span class="text"></span>
       <button class="keep" title="Enter">Stop and keep</button><button class="drop" title="Esc">Cancel</button><i class="bar"></i></div>`);
     ui.$(".keep").onclick = () => { job.stop = "keep"; };
     ui.$(".drop").onclick = () => { job.stop = "cancel"; };
@@ -287,7 +288,7 @@ globalThis.__kshan ??= (() => {
   function pickArea(job) {
     return new Promise((resolve) => {
       const ui = overlay(`<div class="cover"><div class="box snap"></div><div class="tag" hidden></div>
-        <div class="pill low"><span class="mark">Ks</span><span><span class="hint">Drag an area, or click a block</span></span>
+        <div class="pill low">${LOGO}<span><span class="hint">Drag an area, or click a block</span></span>
         <span><kbd>Enter</kbd><span class="hint">Visible view</span></span><span><kbd>Esc</kbd><span class="hint">Cancel</span></span></div></div>`);
       const cover = ui.$(".cover"), box = ui.$(".box"), tag = ui.$(".tag"), pill = ui.$(".pill");
       let from = null, mouse = null, target = null, raf = 0;
@@ -384,7 +385,7 @@ globalThis.__kshan ??= (() => {
   function pickScroller(job, areas) {
     return new Promise((resolve) => {
       const ui = overlay(`<div class="cover" style="cursor:pointer"><div class="box snap"></div>
-        <div class="pill low"><span class="mark">Ks</span><span class="hint">Click the part to scroll and snap</span>
+        <div class="pill low">${LOGO}<span class="hint">Click the part to scroll and snap</span>
         <span><kbd>Esc</kbd><span class="hint">Cancel</span></span></div></div>`);
       const cover = ui.$(".cover"), box = ui.$(".box");
       let chosen = areas[0];

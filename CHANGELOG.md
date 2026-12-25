@@ -2,6 +2,9 @@
 
 All notable changes to Kshan. Dates are in YYYY-MM-DD.
 
+## 1.1.1 — 2026-12-25
+- The **Ks** logo now has the same font, size, baseline and corners as the Ca, Sm and Su icons, everywhere it appears.
+
 ## 1.1.0 — 2026-12-25
 - A liquid glass look for the menu, the editor bars and the bars shown on a page.
 - Fixed: resizing the editor could list "ResizeObserver loop" on the extensions page.
