@@ -10,6 +10,8 @@
 
 <br>
 
+<a href="https://github.com/DevnetraConsultancy/Kshan/releases/latest"><img src="docs/button.svg" alt="Download Kshan" height="48"></a>
+
 [![Release](https://img.shields.io/github/v/release/DevnetraConsultancy/Kshan?style=flat-square&color=000&labelColor=555&label=release)](https://github.com/DevnetraConsultancy/Kshan/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-000?style=flat-square)](LICENSE.txt)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-000?style=flat-square&logo=googlechrome&logoColor=white)](manifest.json)
@@ -24,6 +26,7 @@
 [Features](#features) &nbsp;·&nbsp;
 [Install](#install) &nbsp;·&nbsp;
 [Privacy](#privacy) &nbsp;·&nbsp;
+[FAQ](#faq) &nbsp;·&nbsp;
 [Changelog](CHANGELOG.md)
 
 <br>
@@ -326,6 +329,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and checks, and [SECURIT
 <td width="584">Private family photo albums, shared by email</td>
 </tr>
 </table>
+
+See them all at [devnetra.vercel.app](https://devnetra.vercel.app).
 
 <div align="center">
 
