@@ -157,6 +157,8 @@ If another extension already uses a key, set your own at `chrome://extensions/sh
 3. Click **Load unpacked** and choose the unzipped `Kshan` folder, the one with `manifest.json` in it.
 4. Pin **Ks** to the toolbar, open any page and click it.
 
+Prefer the source? Choose **Code › Download ZIP** at the top of this page, unzip it, and load that folder the same way.
+
 > [!TIP]
 > Keep the folder where it is after loading: Chrome runs the extension from it. Kshan needs Chrome 111 or later. Edge and Brave are built on the same engine.
 
