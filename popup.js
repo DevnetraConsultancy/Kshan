@@ -11,6 +11,11 @@ async function snap(mode) {
 }
 
 for (const b of buttons) b.onclick = () => snap(b.dataset.mode);
+// The shine on a tile follows the pointer.
+for (const b of buttons) {
+  b.onpointermove = (e) => { b.style.setProperty("--x", `${e.offsetX}px`); b.style.setProperty("--y", `${e.offsetY}px`); };
+  b.onpointerleave = () => { b.style.removeProperty("--x"); b.style.removeProperty("--y"); };
+}
 addEventListener("keydown", (e) => {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
   const b = buttons[Number(e.key) - 1];
@@ -33,14 +38,3 @@ chrome.commands.getAll().then((list) => {
     if (b) b.title = shortcut ? `${shortcut} works on any page` : "Set a shortcut at chrome://extensions/shortcuts";
   }
 });
-
-KshanDB.listSnaps().then((snaps) => {
-  for (const s of snaps.filter((x) => x.thumb)) {
-    const b = document.createElement("button");
-    b.title = b.ariaLabel = `Open snap: ${s.title || "Untitled"}`;
-    b.style.backgroundImage = `url("${s.thumb}")`;
-    b.onclick = () => { chrome.tabs.create({ url: `editor.html?id=${s.id}` }); window.close(); };
-    $("#recent").append(b);
-    $("#recent").hidden = false;
-  }
-}).catch(() => {});

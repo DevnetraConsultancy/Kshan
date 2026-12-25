@@ -4,7 +4,6 @@
 // Snaps live in IndexedDB on this device only.
 // "snaps" holds one record per snap; "frames" holds the raw images it is stitched from.
 const KshanDB = (() => {
-  const KEEP = 5;
   let opening;
 
   const open = () => (opening ??= new Promise((resolve, reject) => {
@@ -40,9 +39,9 @@ const KshanDB = (() => {
     await run("snaps", "readwrite", (s) => s.delete(id));
   }
 
-  // Keep the newest few snaps and drop the rest.
+  // Keep only the newest snap, so its editor can be reloaded.
   async function prune() {
-    for (const s of (await listSnaps()).slice(KEEP)) await removeSnap(s.id);
+    for (const s of (await listSnaps()).slice(1)) await removeSnap(s.id);
   }
 
   // Frames without a snap are left over from one that never finished.

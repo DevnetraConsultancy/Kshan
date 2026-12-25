@@ -195,9 +195,9 @@ const PAGES = {
       await drag("c", at(-100, 200), at(100, 300)); assert.ok(await ed.evaluate(() => doc.crop.w < base.width)); await ed.keyboard.press("Control+c"); await until(ed, () => $("#copy").textContent === "Copied");
 const crop = await ed.evaluate(() => [doc.crop.w, doc.crop.h]); assert.deepEqual(await paste(), crop);
     });
-    await test("keeps only the last five snaps", async () => {
-      const p = await visit("/short"); for (let i = 0; i < 6; i++) { const e = editor(); await press(p, "visible"); const ed = await e; await result(ed); await until(ed, () => KshanDB.getSnap(id).then((s) => !!s.thumb)); await ed.close(); }
-      const n = await sw.evaluate(async () => { const s = await KshanDB.listSnaps(); let f = 0; for (const x of s) f += (await KshanDB.getFrames(x.id)).length; return [s.length, f]; }); assert.deepEqual(n, [5, 5]);
+    await test("keeps only the latest snap", async () => {
+      const p = await visit("/short"); for (let i = 0; i < 3; i++) { const e = editor(); await press(p, "visible"); const ed = await e; await result(ed); await ed.close(); }
+      const n = await sw.evaluate(async () => { const s = await KshanDB.listSnaps(); let f = 0; for (const x of s) f += (await KshanDB.getFrames(x.id)).length; return [s.length, f]; }); assert.deepEqual(n, [1, 1]);
     });
     // Opens the real toolbar panel over a page and clicks in it, as a person does.
     async function inPanel(page, code) {
@@ -226,8 +226,8 @@ const crop = await ed.evaluate(() => [doc.crop.w, doc.crop.h]); assert.deepEqual
       const shown = await ed.evaluate(([x, h]) => Array.from({ length: 12 }, (_, i) => [...base.getContext("2d").getImageData(x, Math.round((i * 400 + 200) * h), 1, 1).data].slice(0, 3).join()), [px(300), dpr]);
       assert.deepEqual(shown, Array(12).fill("200,0,0"));
     });
-    await test("popup: buttons, saved choices, recent snaps", async () => {
-      const p = await ctx.newPage(); await p.setViewportSize({ width: 264, height: 400 }); await p.goto(`chrome-extension://${ext}/popup.html`); await p.waitForSelector("#recent button");
+    await test("popup: buttons and saved choices", async () => {
+      const p = await ctx.newPage(); await p.setViewportSize({ width: 264, height: 330 }); await p.goto(`chrome-extension://${ext}/popup.html`); 
       assert.equal(await p.locator("[data-mode]").count(), 4); await p.check("#autoSave"); await p.reload(); assert.ok(await p.isChecked("#autoSave")); await p.uncheck("#autoSave");
       if (SHOTS) for (const scheme of ["dark", "light"]) { await p.emulateMedia({ colorScheme: scheme }); await p.waitForTimeout(250); await p.screenshot({ path: `${SHOTS}/popup-${scheme}-${dpr}.png` }); }
     });

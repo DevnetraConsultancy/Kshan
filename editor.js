@@ -6,7 +6,7 @@ const id = query.get("id");
 const fresh = query.has("new");
 
 const MAX_SIDE = 65000, MAX_AREA = 160e6;
-const PAD = 16, DOCK = 66;
+const PAD = 16, TOP = 70, DOCK = 66;
 const COLORS = { Red: "#ff3b4e", Yellow: "#ffc700", Green: "#23b26d", Blue: "#2f80ff", Black: "#0b0c10", White: "#ffffff" };
 const TOOLS = [
   ["move", "V", "Move a mark", '<path d="M6 4l12 7-5.2 1.3L10 18z"/>'],
@@ -66,13 +66,12 @@ async function load() {
   history.replaceState(null, "", `?id=${id}`);
   syncDock();
   refit();
-  if (!snap.thumb) saveThumb();
   if (fresh) await firstRun();
 }
 
 function empty() {
   $("#title").textContent = "This snap is no longer here";
-  $("#meta").textContent = "Kshan keeps your last 5 snaps. Take a new one from the toolbar.";
+  $("#meta").textContent = "Kshan keeps only your latest snap. Take a new one from the toolbar.";
   for (const el of document.querySelectorAll("header button, .dock")) el.hidden = true;
   $(".split").hidden = true;
 }
@@ -90,24 +89,13 @@ async function firstRun() {
   else if (done) toast(prefs.autoCopy && said[0] === "Copied" ? `${said.join(" and ")}. Paste it anywhere.` : "Saved to Downloads");
 }
 
-async function saveThumb() {
-  const w = 120, h = 76, scale = w / base.width;
-  const t = new OffscreenCanvas(w, h), g = t.getContext("2d");
-  g.imageSmoothingQuality = "high";
-  g.drawImage(base, 0, 0, base.width, Math.min(base.height, h / scale), 0, 0, w, Math.min(h, base.height * scale));
-  const blob = await t.convertToBlob({ type: "image/jpeg", quality: 0.8 });
-  const thumb = await new Promise((r) => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(blob); });
-  const now = await KshanDB.getSnap(id);
-  if (now) await KshanDB.putSnap({ ...now, thumb });
-}
-
 // ---------- Geometry ----------
 const area = () => doc.crop || { x: 0, y: 0, w: base.width, h: base.height };
 
 function origin() {
   const a = area();
   const room = Math.max(PAD, (view.clientWidth - a.w * zoom) / 2);
-  const tall = Math.max(PAD, (view.clientHeight - DOCK - a.h * zoom) / 2);
+  const tall = Math.max(TOP, TOP + (view.clientHeight - TOP - DOCK - a.h * zoom) / 2);
   return { x: room - view.scrollLeft, y: tall - view.scrollTop };
 }
 
@@ -121,12 +109,12 @@ function refit() {
   const a = area(), actual = 1 / devicePixelRatio;
   if (fit) {
     const wide = (view.clientWidth - PAD * 2) / a.w;
-    const high = (view.clientHeight - PAD - DOCK - 8) / a.h;
+    const high = (view.clientHeight - TOP - DOCK - 8) / a.h;
     // Long pages fit the width; anything else fits the window.
     zoom = Math.min(actual, a.h > a.w * 1.3 ? wide : Math.min(wide, high));
   }
   sizer.style.width = `${a.w * zoom + PAD * 2}px`;
-  sizer.style.height = `${a.h * zoom + PAD + DOCK}px`;
+  sizer.style.height = `${a.h * zoom + TOP + DOCK}px`;
   $("#zoom").textContent = `${Math.round(zoom * devicePixelRatio * 100)}%`;
   $("#meta").textContent = `${Math.round(a.w).toLocaleString("en")} × ${Math.round(a.h).toLocaleString("en")} px${snap.url ? ` · ${host()}` : ""}`;
   paint();
@@ -636,6 +624,8 @@ view.addEventListener("wheel", (e) => {
   e.preventDefault();
   setZoom(zoom * Math.exp(-e.deltaY * 0.0022), e);
 }, { passive: false });
+kshanGlass($("#bar"), "lens-bar");
+kshanGlass($("#dock"), "lens-dock");
 new ResizeObserver(() => { refit(); placeText(); }).observe(view);
 
 load().catch((e) => {

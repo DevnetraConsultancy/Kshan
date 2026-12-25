@@ -23,20 +23,20 @@ globalThis.__kshan ??= (() => {
       box-shadow:0 0 0 200vmax #08090d73;pointer-events:none}
     .box.snap{transition:transform .12s cubic-bezier(.2,.8,.2,1),width .12s cubic-bezier(.2,.8,.2,1),height .12s cubic-bezier(.2,.8,.2,1)}
     .tag,.pill{font:600 12px/1 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:#f4f5f7;
-      background:#0b0c10;border:1px solid #ffffff2b;font-variant-numeric:tabular-nums;white-space:nowrap}
+      background:#14171fc7;border:1px solid #ffffff3d;backdrop-filter:blur(14px) saturate(1.7) brightness(.7);font-variant-numeric:tabular-nums;white-space:nowrap}
     .tag{position:fixed;left:0;top:0;padding:6px 8px;border-radius:7px;pointer-events:none}
     .pill{position:fixed;left:50%;top:8px;transform:translateX(-50%);height:44px;display:flex;align-items:center;gap:10px;
-      padding:0 7px 0 8px;border-radius:13px;box-shadow:0 4px 12px #00000059;pointer-events:auto;overflow:hidden}
+      padding:0 7px 0 8px;border-radius:16px;box-shadow:inset 0 1px 0 #ffffff59,inset 0 0 12px #ffffff12,0 4px 12px #00000059;pointer-events:auto;overflow:hidden}
     .pill.low{top:auto;bottom:24px;pointer-events:none;padding-right:14px}
     .mark{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#000;border:1px solid #ffffff29;
       font:800 12px/1 Arial,Helvetica,sans-serif;letter-spacing:-.6px;color:#fff}
     .text{min-width:96px}
-    kbd{font:600 11px/1 inherit;font-family:inherit;color:#a6aab5;border:1px solid #ffffff2b;border-radius:5px;padding:3px 5px;margin-right:5px}
-    .hint{color:#a6aab5;font-weight:500}
+    kbd{font:600 11px/1 inherit;font-family:inherit;color:#d3d6dd;border:1px solid #ffffff2b;border-radius:5px;padding:3px 5px;margin-right:5px}
+    .hint{color:#d3d6dd;font-weight:500}
     button{all:unset;cursor:pointer;height:30px;padding:0 12px;border-radius:8px;display:grid;place-items:center;font:inherit}
     button:focus-visible{outline:2px solid #b9f27c;outline-offset:1px}
     .keep{background:#b9f27c;color:#17210d}
-    .drop{color:#a6aab5;padding:0 8px}.drop:hover{color:#fff}
+    .drop{color:#d3d6dd;padding:0 8px}.drop:hover{color:#fff}
     .bar{position:absolute;left:0;bottom:0;height:2px;background:#b9f27c;width:0;transition:width .3s}
     @media (prefers-reduced-motion:reduce){*{transition:none!important}}`;
 

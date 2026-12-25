@@ -27,7 +27,7 @@ Every snap is copied at once, so you can paste it straight away. The editor then
 
 ## Install
 
-1. Unzip `Kshan-v1.0.1.zip`.
+1. Unzip `Kshan-v1.1.0.zip`.
 2. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
 3. Choose **Load unpacked** and pick the `Kshan` folder.
 
@@ -42,7 +42,7 @@ If another extension already uses a key, set your own at `chrome://extensions/sh
 
 ## Privacy
 
-Kshan makes no network requests. Your last five snaps stay on your device. See the [privacy policy](privacy-policy.html).
+Kshan makes no network requests. Only your latest snap is kept, on your device, until you take the next one. See the [privacy policy](privacy-policy.html).
 
 ## For developers
 
@@ -53,8 +53,9 @@ manifest.json   Manifest V3
 background.js   Starts snaps, takes frames, opens the editor
 capture.js      Runs in the page: area picker, scrolling, pinned bars
 editor.*        Joins frames, mark-up, copy and save
+glass.js        Glass lens on the editor bars
 pdf.js          PDF writer
-db.js           Last five snaps, in IndexedDB
+db.js           Latest snap, in IndexedDB
 popup.*         Toolbar panel
 theme.css       Shared colours
 tests/run.cjs   End-to-end tests in Chromium (needs Playwright)

@@ -16,6 +16,7 @@ let lastCapture = 0;
 let queue = Promise.resolve();
 
 chrome.runtime.onInstalled.addListener(() => {
+  KshanDB.prune();
   chrome.contextMenus.removeAll(() => {
     for (const [id, title] of Object.entries(MODES)) {
       chrome.contextMenus.create({ id, title, contexts: ["page", "image", "link", "selection"] });

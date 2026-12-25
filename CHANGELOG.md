@@ -2,6 +2,10 @@
 
 All notable changes to Kshan. Dates are in YYYY-MM-DD.
 
+## 1.1.0 — 2026-12-25
+- A liquid glass look for the menu, the editor bars and the bars shown on a page.
+- Removed the recent snaps from the menu. Only the latest snap is kept, until the next one.
+
 ## 1.0.1 — 2026-12-25
 - The logo reads **Ks**, set like Sutra's **Su**.
 - A smaller menu and tighter editor bars, so the snap gets more room.

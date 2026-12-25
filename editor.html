@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="editor.css">
 </head>
 <body>
-  <header>
+  <header class="glass" id="bar">
     <span class="mark" aria-hidden="true">Ks</span>
     <div class="about"><h1 id="title">Kshan</h1><p id="meta"></p></div>
     <button class="plain" id="zoom" title="Switch between fit and actual size (0)">100%</button>
@@ -19,7 +19,7 @@
     <div class="split">
       <button id="save" title="Save PNG (Ctrl+S)">Save</button>
       <button id="more" aria-label="Choose a file type" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></svg></button>
-      <div class="menu" id="menu" role="menu" hidden>
+      <div class="menu glass" id="menu" role="menu" hidden>
         <button role="menuitem" data-save="png">PNG<small>Sharpest</small></button>
         <button role="menuitem" data-save="jpg">JPG<small>Smaller file</small></button>
         <button role="menuitem" data-save="pdf">PDF<small>For print</small></button>
@@ -30,7 +30,7 @@
 
   <main id="view" tabindex="-1"><div id="sizer"><canvas id="stage"></canvas></div></main>
 
-  <div class="dock" id="dock" role="toolbar" aria-label="Mark up">
+  <div class="dock glass" id="dock" role="toolbar" aria-label="Mark up">
     <div class="tools" id="tools"></div>
     <i></i>
     <div class="colors" id="colors" role="radiogroup" aria-label="Colour"></div>
@@ -42,6 +42,7 @@
   <div class="toast" id="toast" role="status"></div>
   <script src="db.js"></script>
   <script src="pdf.js"></script>
+  <script src="glass.js"></script>
   <script src="editor.js"></script>
 </body>
 </html>
