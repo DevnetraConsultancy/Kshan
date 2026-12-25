@@ -19,11 +19,14 @@ const PAGES = {
     addEventListener("scroll",()=>{if(innerHeight+scrollY>document.documentElement.scrollHeight-300)more()})</script>`,
   "/block": `<style>body{margin:0;background:#fff}#b{position:absolute;left:100px;top:100px;width:300px;height:200px;background:#08f}#t{position:absolute;left:500px;top:50px;width:200px}</style><div id="b"></div><div id="t">${ruler(200)}</div>`,
   "/dialog": `<style>body{margin:0;background:#fff}dialog{width:300px;height:200px;background:#fa0;border:0}</style><dialog id="d"></dialog><script>d.showModal()</script>`,
+  "/lazy": `<style>html{scroll-behavior:smooth}body{margin:0}section{height:400px;position:relative}img{position:absolute;left:0;top:0;width:200px;height:400px}b{position:absolute;left:250px;top:0;width:200px;height:400px;background:rgb(200,0,0);opacity:0;transition:opacity .4s}b.on{opacity:1}</style>${
+    Array.from({ length: 12 }, (_, i) => `<section><img loading="lazy" src="/pic${i}.svg"><b></b></section>`).join("")}<script>const o=new IntersectionObserver((l)=>l.forEach((x)=>x.isIntersecting&&x.target.classList.add("on")));document.querySelectorAll("b").forEach((b)=>o.observe(b))</script>`,
   "/csp": `<style>body{margin:0}</style>${ruler(200)}`
 };
 
 (async () => {
   const server = http.createServer((q, r) => {
+    if (q.url.startsWith("/pic")) return setTimeout(() => r.writeHead(200, { "content-type": "image/svg+xml" }).end('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="400"><rect width="200" height="400" fill="green"/></svg>'), 300);
     const body = PAGES[q.url];
     const headers = { "content-type": "text/html" };
     if (q.url === "/csp") headers["content-security-policy"] = "default-src 'none'; style-src 'unsafe-inline'; require-trusted-types-for 'script'";
@@ -196,8 +199,35 @@ const crop = await ed.evaluate(() => [doc.crop.w, doc.crop.h]); assert.deepEqual
       const p = await visit("/short"); for (let i = 0; i < 6; i++) { const e = editor(); await press(p, "visible"); const ed = await e; await result(ed); await until(ed, () => KshanDB.getSnap(id).then((s) => !!s.thumb)); await ed.close(); }
       const n = await sw.evaluate(async () => { const s = await KshanDB.listSnaps(); let f = 0; for (const x of s) f += (await KshanDB.getFrames(x.id)).length; return [s.length, f]; }); assert.deepEqual(n, [5, 5]);
     });
+    // Opens the real toolbar panel over a page and clicks in it, as a person does.
+    async function inPanel(page, code) {
+      await page.bringToFront();
+      const targets = async () => (await cdp.send("Target.getTargets", { filter: [{}] })).targetInfos;
+      const tab = (await targets()).find((t) => t.type === "tab" && t.url === page.url());
+      await cdp.send("Extensions.triggerAction", { id: ext, targetId: tab.targetId });
+      let panel;
+      for (let i = 0; i < 50 && !panel; i++) { await page.waitForTimeout(100); panel = (await targets()).find((t) => t.type === "page" && t.url.endsWith("/popup.html")); }
+      assert.ok(panel, "the panel opens"); await page.waitForTimeout(400);
+      const { sessionId } = await cdp.send("Target.attachToTarget", { targetId: panel.targetId, flatten: false });
+      await cdp.send("Target.sendMessageToTarget", { sessionId, message: JSON.stringify({ id: 1, method: "Runtime.evaluate", params: { expression: code, userGesture: true } }) });
+    }
+    await test("real toolbar panel: click Full page", async () => {
+      const p = await visit("/long"); const e = editor(); await inPanel(p, `document.querySelector("[data-mode=full]").click()`); const ed = await e; await result(ed);
+      inOrder(await rows(ed, px(300), px(50), 400, 10 * dpr));
+    });
+    await test("real toolbar panel: wait 3 seconds, then snap", async () => {
+      const p = await visit("/short"); const e = editor();
+      await inPanel(p, `document.querySelector("[name=delay][value='3']").click(); document.querySelector("[data-mode=visible]").click()`); const began = Date.now(); const ed = await e; const took = Date.now() - began; await result(ed); assert.ok(took >= 2900 && took < 8000, `took ${took} ms`);
+    });
+    await test("lazy pictures, reveal effects and smooth scrolling", async () => {
+      const p = await visit("/lazy"); const e = editor(); await press(p, "full"); const ed = await e; const r = await result(ed); near(r.h, px(4800), 1, "height");
+      const got = await ed.evaluate(([x, h]) => Array.from({ length: 12 }, (_, i) => [...base.getContext("2d").getImageData(x, Math.round((i * 400 + 200) * h), 1, 1).data].slice(0, 3).join()), [px(50), dpr]);
+      assert.deepEqual(got, Array(12).fill("0,128,0"));
+      const shown = await ed.evaluate(([x, h]) => Array.from({ length: 12 }, (_, i) => [...base.getContext("2d").getImageData(x, Math.round((i * 400 + 200) * h), 1, 1).data].slice(0, 3).join()), [px(300), dpr]);
+      assert.deepEqual(shown, Array(12).fill("200,0,0"));
+    });
     await test("popup: buttons, saved choices, recent snaps", async () => {
-      const p = await ctx.newPage(); await p.setViewportSize({ width: 304, height: 480 }); await p.goto(`chrome-extension://${ext}/popup.html`); await p.waitForSelector("#recent button");
+      const p = await ctx.newPage(); await p.setViewportSize({ width: 264, height: 400 }); await p.goto(`chrome-extension://${ext}/popup.html`); await p.waitForSelector("#recent button");
       assert.equal(await p.locator("[data-mode]").count(), 4); await p.check("#autoSave"); await p.reload(); assert.ok(await p.isChecked("#autoSave")); await p.uncheck("#autoSave");
       if (SHOTS) for (const scheme of ["dark", "light"]) { await p.emulateMedia({ colorScheme: scheme }); await p.waitForTimeout(250); await p.screenshot({ path: `${SHOTS}/popup-${scheme}-${dpr}.png` }); }
     });

@@ -2,6 +2,10 @@
 
 All notable changes to Kshan. Dates are in YYYY-MM-DD.
 
+## 1.0.1 — 2026-12-25
+- The logo reads **Ks**, set like Sutra's **Su**.
+- A smaller menu and tighter editor bars, so the snap gets more room.
+
 ## 1.0.0 — 2026-12-25
 - Four snaps: **area**, **visible view**, **full page** and **scroll**.
 - Copied automatically; optional automatic save.

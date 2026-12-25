@@ -6,7 +6,7 @@ const id = query.get("id");
 const fresh = query.has("new");
 
 const MAX_SIDE = 65000, MAX_AREA = 160e6;
-const PAD = 28, DOCK = 76;
+const PAD = 16, DOCK = 66;
 const COLORS = { Red: "#ff3b4e", Yellow: "#ffc700", Green: "#23b26d", Blue: "#2f80ff", Black: "#0b0c10", White: "#ffffff" };
 const TOOLS = [
   ["move", "V", "Move a mark", '<path d="M6 4l12 7-5.2 1.3L10 18z"/>'],
