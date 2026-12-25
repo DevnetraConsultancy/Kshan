@@ -263,6 +263,21 @@ const crop = await ed.evaluate(() => [doc.crop.w, doc.crop.h]); assert.deepEqual
       }
     });
     await test("the extension's Errors page is empty after everything above", async () => { assert.deepEqual(await reported(), []); });
+    await test("the right-click menu is there in Incognito too", async () => {
+      await admin.evaluate((id) => chrome.developerPrivate.updateExtensionConfiguration({ extensionId: id, incognitoAccess: true }), ext);
+      await admin.waitForTimeout(1500);
+      const list = async () => (await cdp.send("Target.getTargets", { filter: [{}] })).targetInfos.filter((t) => t.type === "service_worker" && t.url.includes(ext));
+      const old = new Set((await list()).map((t) => t.targetId));
+      await ctx.serviceWorkers().at(-1).evaluate(async (url) => { await chrome.windows.create({ url, incognito: true }); }, `${site}/short`);
+      let worker;
+      for (let i = 0; i < 50 && !worker; i++) { await admin.waitForTimeout(100); worker = (await list()).find((t) => !old.has(t.targetId)); }
+      assert.ok(worker, "the Incognito worker starts"); await admin.waitForTimeout(500);
+      const { sessionId } = await cdp.send("Target.attachToTarget", { targetId: worker.targetId, flatten: false });
+      const answer = new Promise((r) => cdp.on("Target.receivedMessageFromTarget", (m) => { const got = JSON.parse(m.message); if (m.sessionId === sessionId && got.id === 1) r(got.result.result.value); }));
+      const code = `Promise.all(Object.entries(MODES).map(([id, title]) => new Promise((r) => chrome.contextMenus.update(id, { title }, () => r(!chrome.runtime.lastError))))).then((l) => [chrome.extension.inIncognitoContext, ...l].join())`;
+      await cdp.send("Target.sendMessageToTarget", { sessionId, message: JSON.stringify({ id: 1, method: "Runtime.evaluate", params: { expression: code, awaitPromise: true, returnByValue: true } }) });
+      assert.equal(await answer, "true,true,true,true,true");
+    });
     await ctx.close();
     fs.rmSync(dir, { recursive: true, force: true });
   }

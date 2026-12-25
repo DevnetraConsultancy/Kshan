@@ -2,6 +2,9 @@
 
 All notable changes to Kshan. Dates are in YYYY-MM-DD.
 
+## 1.4.2 — 2026-12-25
+- Fixed: the right-click menu was missing in Incognito windows. All four snaps are there now, once Kshan is allowed in Incognito.
+
 ## 1.4.1 — 2026-12-25
 - Fixed: nothing happened on pages with a plain `http://` address. All four snaps work there now.
 

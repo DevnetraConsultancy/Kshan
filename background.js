@@ -17,12 +17,18 @@ let queue = Promise.resolve();
 
 chrome.runtime.onInstalled.addListener(() => {
   KshanDB.prune();
+  buildMenu();
+});
+// Incognito windows have their own copy of this worker, which is never told that it was installed.
+if (chrome.extension.inIncognitoContext) buildMenu();
+
+function buildMenu() {
   chrome.contextMenus.removeAll(() => {
     for (const [id, title] of Object.entries(MODES)) {
       chrome.contextMenus.create({ id, title, contexts: ["page", "image", "link", "selection"] });
     }
   });
-});
+}
 
 chrome.runtime.onStartup.addListener(() => KshanDB.sweepOrphans());
 
