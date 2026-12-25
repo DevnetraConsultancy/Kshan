@@ -233,6 +233,14 @@ const crop = await ed.evaluate(() => [doc.crop.w, doc.crop.h]); assert.deepEqual
       const shown = await ed.evaluate(([x, h]) => Array.from({ length: 12 }, (_, i) => [...base.getContext("2d").getImageData(x, Math.round((i * 400 + 200) * h), 1, 1).data].slice(0, 3).join()), [px(300), dpr]);
       assert.deepEqual(shown, Array(12).fill("200,0,0"));
     });
+    await test("logo is drawn in the menu and editor without loading a file", async () => {
+      const p = await visit("/short"); const e = editor(); await press(p, "visible"); const ed = await e; await result(ed);
+      const pop = await ctx.newPage(); await pop.goto(`chrome-extension://${ext}/popup.html`);
+      for (const page of [ed, pop]) assert.deepEqual(await page.evaluate(() => {
+        const m = document.querySelector("svg.mark"), b = m.getBoundingClientRect(), fill = (s) => getComputedStyle(m.querySelector(s)).fill;
+        return [b.width, b.height, fill("rect"), fill("path"), document.images.length];
+      }), [30, 30, "rgb(0, 0, 0)", "rgb(255, 255, 255)", 0]);
+    });
     await test("popup: buttons and saved choices", async () => {
       const p = await ctx.newPage(); await p.setViewportSize({ width: 264, height: 330 }); await p.goto(`chrome-extension://${ext}/popup.html`); 
       assert.equal(await p.locator("[data-mode]").count(), 4); await p.check("#autoSave"); await p.reload(); assert.ok(await p.isChecked("#autoSave")); await p.uncheck("#autoSave");

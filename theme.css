@@ -46,5 +46,5 @@ button { cursor: pointer; background: none; border: 0; }
 a { color: inherit; }
 svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.mark { flex: none; width: 30px; height: 30px; border-radius: 22%; box-shadow: 0 0 0 1px #ffffff33; }
+.mark { flex: none; fill: #000; stroke: none; width: 30px; height: 30px; border-radius: 22%; box-shadow: 0 0 0 1px #ffffff33; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

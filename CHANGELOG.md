@@ -2,6 +2,9 @@
 
 All notable changes to Kshan. Dates are in YYYY-MM-DD.
 
+## 1.1.2 — 2026-12-25
+- Fixed: the logo in the menu could show as a broken picture. It is now part of the page, not a separate file.
+
 ## 1.1.1 — 2026-12-25
 - The **Ks** logo now has the same font, size, baseline and corners as the Ca, Sm and Su icons, everywhere it appears.
 

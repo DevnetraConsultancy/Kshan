@@ -42,4 +42,4 @@ if __name__ == "__main__":
     icon = draw("Ks", sys.argv[1])
     for s in (128, 48, 32, 16):
         (icon if s == SIZE else icon.resize((s, s), Image.LANCZOS)).save(out / f"icon{s}.png")
-    (out / "logo.svg").write_text(svg("Ks", sys.argv[1]))
+    (out.parent / "docs/brand/kshan-logo.svg").write_text(svg("Ks", sys.argv[1]))

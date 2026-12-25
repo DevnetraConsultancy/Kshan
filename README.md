@@ -27,7 +27,7 @@ Every snap is copied at once, so you can paste it straight away. The editor then
 
 ## Install
 
-1. Unzip `Kshan-v1.1.1.zip`.
+1. Unzip `Kshan-v1.1.2.zip`.
 2. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
 3. Choose **Load unpacked** and pick the `Kshan` folder.
 
