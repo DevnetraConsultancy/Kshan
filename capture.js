@@ -5,12 +5,15 @@
 // asks the service worker for each frame.
 globalThis.__kshan ??= (() => {
   const OVERLAP = 80;        // Rows shared by two frames. The status pill sits inside them.
-  const MAX_SIDE = 60000;    // Longest picture, in device pixels.
+  const MAX_SIDE = 60000;    // Tallest picture, in device pixels.
+  const MAX_WIDE = 20000;    // Widest picture, in device pixels.
   const FULL_GROWTH = 15;    // Extra screens to follow when a full page keeps growing.
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  const paint = () => Promise.race([
-    new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))), sleep(250)
-  ]);
+  // Four frames, because on a busy computer the screen runs up to two frames behind the page.
+  const paint = () => {
+    const frames = (n) => new Promise((r) => requestAnimationFrame(() => (n > 1 ? r(frames(n - 1)) : r())));
+    return Promise.race([frames(4), sleep(400)]);
+  };
   const clamp = (n, a, b) => Math.min(Math.max(n, a), b);
 
   const CSS = `
@@ -19,24 +22,24 @@ globalThis.__kshan ??= (() => {
       z-index:2147483647!important;pointer-events:none!important;display:block!important}
     *{box-sizing:border-box}
     .cover{position:fixed;inset:0;pointer-events:auto;cursor:crosshair;touch-action:none;user-select:none}
-    .box{position:fixed;left:0;top:0;border-radius:3px;outline:1.5px solid #b9f27c;
-      box-shadow:0 0 0 200vmax #08090d73;pointer-events:none}
+    .box{position:fixed;left:0;top:0;border-radius:3px;outline:1.5px solid #fff;
+      box-shadow:0 0 0 2.5px #000,0 0 0 200vmax #00000080;pointer-events:none}
     .box.snap{transition:transform .12s cubic-bezier(.2,.8,.2,1),width .12s cubic-bezier(.2,.8,.2,1),height .12s cubic-bezier(.2,.8,.2,1)}
-    .tag,.pill{font:600 12px/1 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:#f4f5f7;
-      background:#14171fc7;border:1px solid #ffffff3d;backdrop-filter:blur(14px) saturate(1.7) brightness(.7);font-variant-numeric:tabular-nums;white-space:nowrap}
+    .tag,.pill{font:600 12px/1 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:#fff;
+      background:#000000d1;border:1px solid #ffffff57;backdrop-filter:blur(14px) grayscale(1) brightness(.5);font-variant-numeric:tabular-nums;white-space:nowrap}
     .tag{position:fixed;left:0;top:0;padding:6px 8px;border-radius:7px;pointer-events:none}
     .pill{position:fixed;left:50%;top:8px;transform:translateX(-50%);height:44px;display:flex;align-items:center;gap:10px;
       padding:0 7px 0 8px;border-radius:16px;box-shadow:inset 0 1px 0 #ffffff59,inset 0 0 12px #ffffff12,0 4px 12px #00000059;pointer-events:auto;overflow:hidden}
     .pill.low{top:auto;bottom:24px;pointer-events:none;padding-right:14px}
     .mark{flex:none;width:28px;height:28px;border-radius:22%;box-shadow:0 0 0 1px #ffffff33}
     .text{min-width:96px}
-    kbd{font:600 11px/1 inherit;font-family:inherit;color:#d3d6dd;border:1px solid #ffffff2b;border-radius:5px;padding:3px 5px;margin-right:5px}
-    .hint{color:#d3d6dd;font-weight:500}
+    kbd{font:600 11px/1 inherit;font-family:inherit;color:#ffffffc7;border:1px solid #ffffff2b;border-radius:5px;padding:3px 5px;margin-right:5px}
+    .hint{color:#ffffffc7;font-weight:500}
     button{all:unset;cursor:pointer;height:30px;padding:0 12px;border-radius:8px;display:grid;place-items:center;font:inherit}
-    button:focus-visible{outline:2px solid #b9f27c;outline-offset:1px}
-    .keep{background:#b9f27c;color:#17210d}
-    .drop{color:#d3d6dd;padding:0 8px}.drop:hover{color:#fff}
-    .bar{position:absolute;left:0;bottom:0;height:2px;background:#b9f27c;width:0;transition:width .3s}
+    button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+    .keep{background:#fff;color:#000}
+    .drop{color:#ffffffc7;padding:0 8px}.drop:hover{color:#fff}
+    .bar{position:absolute;left:0;bottom:0;height:2px;background:#fff;width:0;transition:width .3s}
     @media (prefers-reduced-motion:reduce){*{transition:none!important}}`;
 
   const LOGO = `<svg class="mark" viewBox="0 0 128 128"><rect width="128" height="128" rx="28"/><path fill="#fff" d="M29.6 86H38.5V73.5L44.3 67.1L56.7 86H67.3L50.5 61.2L66.8 42.3H55.9L45.2 54.9C42.3 58.4 40.3 61.2 38.4 64.2L38.5 54.3V42.3H29.6ZM85.5 86.6C94.1 86.6 100.2 82.3 100.2 75.9C100.2 71.2 97.1 68.3 90.8 67L84.9 65.9C81.8 65.2 80.7 64.1 80.7 62.4C80.7 60.5 82.9 59.1 85.8 59.1C89 59.1 90.8 60.7 91.5 62.9L99.3 61.6C98.1 56.2 93.4 52.8 85.7 52.8C77.4 52.8 71.9 56.7 71.9 63C71.9 67.9 75 71 81.3 72.3L87 73.5C89.9 74 91.2 75.1 91.2 76.8C91.2 78.8 89.1 80.2 85.8 80.2C82.2 80.2 80.1 78.7 79.2 75.6L71.1 77C72.2 83.1 77.6 86.6 85.5 86.6Z"/></svg>`; // docs/brand/kshan-logo.svg
@@ -78,7 +81,12 @@ globalThis.__kshan ??= (() => {
   // ---------- Finding things on the page ----------
   const page = () => document.scrollingElement || document.documentElement;
   const isPage = (el) => el === page();
-  const viewport = () => ({ x: 0, y: 0, w: page().clientWidth || innerWidth, h: document.compatMode === "BackCompat" ? innerHeight : document.documentElement.clientHeight });
+  // visualViewport leaves out scrollbars and keeps fractions, which clientWidth rounds away.
+  const viewport = () => ({ x: 0, y: 0, w: visualViewport.width * visualViewport.scale, h: visualViewport.height * visualViewport.scale });
+
+  // Snaps are measured in whole device pixels. The browser always scrolls to one, so rounding
+  // here gives the true position at every screen scale and zoom.
+  const px = (n) => Math.round(n * devicePixelRatio);
 
   function* everything(root = document) {
     for (const el of root.querySelectorAll("*")) {
@@ -202,7 +210,7 @@ globalThis.__kshan ??= (() => {
       while (document.hidden && !job.stop) await sleep(200);
       if (job.stop === "cancel") return false;
       const res = await chrome.runtime.sendMessage({
-        type: "frame", id: job.id, seq: job.seq, part: { ...part, vw: innerWidth }
+        type: "frame", id: job.id, seq: job.seq, part: { ...part, unit: devicePixelRatio }
       });
       if (res?.ok) { job.seq++; return true; }
       if (!res?.away) throw new Error(res?.error || "The browser did not return a picture");
@@ -211,55 +219,117 @@ globalThis.__kshan ??= (() => {
     }
   }
 
-  // Snap content rows [from, to) of a scroll area, one screen at a time.
-  // `clip` limits the columns; `follow` keeps going while the page grows.
-  async function sweep(job, { scroller, from, to, clip, follow, asSeen }) {
-    const dpr = devicePixelRatio;
-    const startTop = scroller.scrollTop, startLeft = scroller.scrollLeft;
-    const end = () => {
-      const total = scroller.scrollHeight;
-      return follow === "scroll" ? total
-        : follow === "full" ? Math.min(total, to + FULL_GROWTH * frameOf(scroller).h) : to;
-    };
-    const limit = from + MAX_SIDE / dpr;
+  // The visible part of a scroll area in device pixels, and how much of it is cut off by the
+  // window at the top left.
+  async function measure(el) {
+    const v = viewport(), vw = px(v.w), vh = px(v.h);
+    if (isPage(el)) return { x: 0, y: 0, w: vw, h: vh, offX: 0, offY: 0 };
+    const st = getComputedStyle(el), num = (k) => parseFloat(st[k]) || 0;
+    // Only ResizeObserver tells the inner size without rounding and without scrollbars.
+    const inner = await Promise.race([sleep(300), new Promise((r) => {
+      const o = new ResizeObserver(([e]) => { o.disconnect(); r(e.contentRect); });
+      o.observe(el);
+    })]);
+    const w = inner ? inner.width + num("paddingLeft") + num("paddingRight") : el.clientWidth;
+    const h = inner ? inner.height + num("paddingTop") + num("paddingBottom") : el.clientHeight;
+    const r = el.getBoundingClientRect();
+    const left = r.left + num("borderLeftWidth") + (st.direction === "rtl" ? Math.max(0, r.width - num("borderLeftWidth") - num("borderRightWidth") - w) : 0);
+    const top = r.top + num("borderTopWidth");
+    // Edges on half a pixel are drawn rounded up; the small extra keeps number noise from undoing that.
+    const edge = (n) => Math.round(n * devicePixelRatio + 0.02);
+    const x = Math.max(0, edge(left)), y = Math.max(0, edge(top));
+    return { x, y, w: Math.min(vw, edge(left + w)) - x, h: Math.min(vh, edge(top + h)) - y, offX: x - edge(left), offY: y - edge(top) };
+  }
+
+  const atBottom = (el) => el.scrollTop + el.clientHeight >= el.scrollHeight - 1.5;
+  const atRight = (el) => el.scrollLeft + el.clientWidth >= el.scrollWidth - 1.5 || (getComputedStyle(el).direction === "rtl" && el.scrollLeft > -1);
+
+  function scrollsSideways(el) {
+    if (el.scrollWidth <= el.clientWidth + 1) return false;
+    const html = getComputedStyle(document.documentElement).overflowX;
+    const flow = !isPage(el) ? getComputedStyle(el).overflowX
+      : html === "visible" && document.body ? getComputedStyle(document.body).overflowX : html;
+    return !/hidden|clip/.test(flow);
+  }
+
+  // Snaps rows [from, to) of a scroll area, one screen at a time, in device pixels.
+  // `clip` limits the columns, `across` takes the full width too, and `follow` goes to the
+  // end even while the page grows.
+  async function sweep(job, { scroller, from = 0, to = Infinity, clip, across, follow, asSeen }) {
+    const home = [scrollX, scrollY], startTop = scroller.scrollTop, startLeft = scroller.scrollLeft;
     const stageSet = stage(scroller);
     const release = hold((e) => {
       if (e.key === "Escape") job.stop = "cancel";
       else if (e.key === "Enter") job.stop = "keep";
       return true;
     }, true);
-    let ui, filled = from;
+    let ui, limit = MAX_SIDE;
     try {
-      for (let n = 0; filled < Math.min(end(), limit) - 0.5 && !(job.stop && n); n++) {
-        if (n || !asSeen) {
-          scroller.scrollTo({ top: n ? filled - Math.min(OVERLAP, frameOf(scroller).h / 2) : from, left: startLeft, behavior: "instant" });
+      if (!isPage(scroller)) scroller.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
+      const g = await measure(scroller);
+      if (g.w < 1 || g.h < 1) throw new Error("This part of the page is not in view");
+      const rowNow = () => px(scroller.scrollTop) + g.offY;
+      const colNow = () => px(scroller.scrollLeft) + g.offX;
+      const jump = (top, left) => scroller.scrollTo({ top: top / devicePixelRatio, left: left / devicePixelRatio, behavior: "instant" });
+      if (asSeen) from = rowNow();
+      limit = from + MAX_SIDE;
+      if (follow === "full") limit = Math.min(limit, px(scroller.scrollHeight) + FULL_GROWTH * g.h);
+      const last = Math.min(to, limit);
+      const wide = across && scrollsSideways(scroller);
+      const firstCol = wide ? (getComputedStyle(scroller).direction === "rtl" ? -1e7 : 0) : px(startLeft);
+      let filled = from, x0 = 0;
+
+      const finished = async () => {
+        if (filled >= last) return true;
+        if (!follow) return false;
+        // Feeds load more at the end; give a scroll snap a moment to receive it.
+        for (const until = Date.now() + (follow === "scroll" ? 1500 : 0); ; await sleep(100)) {
+          if (!atBottom(scroller) || rowNow() + g.h > filled) return false;
+          if (Date.now() >= until || job.stop) return true;
         }
-        stageSet.tidy({ first: !n, keepSticky: !n && asSeen });
-        await settle(job);
-        if (n) stageSet.tidy({ first: false });
-        const f = frameOf(scroller), top = scroller.scrollTop;
-        const shift = isPage(scroller) ? 0 : f.y - (scroller.getBoundingClientRect().top + scroller.clientTop);
-        const seenFrom = top + shift;
-        const bottom = Math.min(Math.floor((seenFrom + f.h) * dpr + 0.01) / dpr, end(), limit);
-        if (bottom <= filled + 0.5) break;
-        const start = Math.max(filled, seenFrom);
-        const ok = await shoot(job, {
-          x: clip ? clip.x : f.x, y: f.y + start - seenFrom,
-          w: clip ? clip.w : f.w, h: bottom - start, dy: start - from
-        });
-        if (!ok) break;
+      };
+
+      for (let n = 0; !n || !(job.stop || await finished()); n++) {
+        const top = (n ? filled - Math.min(px(OVERLAP), Math.floor(g.h / 2)) : from) - g.offY;
+        let bottom = 0, start = 0, right = 0;
+        for (let c = 0; ; c++) {
+          if (n || c || !asSeen) jump(top, c ? right - g.offX : firstCol);
+          stageSet.tidy({ first: !n && !c, keepSticky: !n && asSeen });
+          await settle(job);
+          if (n || c) stageSet.tidy({ first: false });
+          const T = rowNow(), L = colNow();
+          if (!c) {
+            if (!n) x0 = L;
+            right = L;
+            start = Math.max(filled, T);
+            bottom = Math.min(T + g.h, last);
+            if (bottom <= start) break;
+          }
+          const colStart = Math.max(right, L), colEnd = Math.min(L + g.w, x0 + MAX_WIDE);
+          if (colEnd <= colStart) break;
+          const ok = await shoot(job, {
+            x: clip ? clip.x : g.x + colStart - L, y: g.y + start - T,
+            w: clip ? clip.w : colEnd - colStart, h: bottom - start,
+            dx: colStart - x0, dy: start - from
+          });
+          if (!ok) return;
+          right = colEnd;
+          if (!wide || atRight(scroller) || right >= x0 + MAX_WIDE) break;
+        }
+        if (bottom <= start) break;
         filled = bottom;
-        // The first frame is taken before the pill appears; later frames hide it in the overlap.
+        // The first row of frames is taken before the pill appears; later ones hide it in the overlap.
         ui ??= progress(job);
-        ui.update(filled - from, Math.min(end(), limit) - from, follow === "scroll");
+        ui.update((filled - from) / devicePixelRatio, (Math.min(px(scroller.scrollHeight), last) - from) / devicePixelRatio, follow === "scroll");
       }
+      if (follow && filled >= from + MAX_SIDE) job.note = "This page is very long, so the snap stops at the largest size a picture can hold";
     } finally {
       release();
       ui?.remove();
       stageSet.restore();
       scroller.scrollTo({ top: startTop, left: startLeft, behavior: "instant" });
+      if (!isPage(scroller)) scrollTo({ left: home[0], top: home[1], behavior: "instant" });
     }
-    if (filled >= limit - 1) job.note = "This page is very long, so the snap stops at the largest size a picture can hold";
   }
 
   function progress(job) {
@@ -302,7 +372,7 @@ globalThis.__kshan ??= (() => {
       };
       const release = hold((e) => {
         if (e.key === "Escape") finish(null);
-        else if (e.key === "Enter") finish({ ...viewport(), x: scrollX, y: scrollY });
+        else if (e.key === "Enter") finish("visible");
         else return false;
         return true;
       });
@@ -414,41 +484,42 @@ globalThis.__kshan ??= (() => {
   // ---------- Modes ----------
   const single = async (job, r) => {
     await paint();
-    await shoot(job, { x: r.x, y: r.y, w: r.w, h: r.h, dy: 0 });
+    const v = viewport();
+    r ??= { x: 0, y: 0, w: px(v.w), h: px(v.h) };
+    await shoot(job, { ...r, dx: 0, dy: 0 });
   };
 
   const modes = {
-    visible: (job) => single(job, viewport()),
+    visible: (job) => single(job),
 
     async area(job) {
       const r = await pickArea(job);
       if (!r) return;
-      const v = viewport();
-      if (r.y >= scrollY - 0.5 && r.y + r.h <= scrollY + v.h + 0.5) {
-        return single(job, { ...r, x: r.x - scrollX, y: r.y - scrollY });
-      }
+      if (r === "visible") return single(job);
+      const v = viewport(), left = px(scrollX), top = px(scrollY);
+      const x = clamp(px(r.x) - left, 0, px(v.w)), w = clamp(px(r.x + r.w) - left, 0, px(v.w)) - x;
+      const from = px(r.y), to = px(r.y + r.h);
+      if (from >= top && to <= top + px(v.h)) return single(job, { x, y: from - top, w, h: to - from });
       await paint();
-      await sweep(job, { scroller: page(), from: r.y, to: r.y + r.h, clip: { x: r.x - scrollX, w: r.w } });
+      await sweep(job, { scroller: page(), from, to, clip: { x, w } });
     },
 
     async full(job) {
       const areas = scrollAreas();
       // Apps often scroll an inner panel instead of the page; take the biggest one.
       const size = (el) => { const f = frameOf(el); return f.w * f.h; };
-      const scroller = areas.find(isPage) || areas.sort((a, b) => size(b) - size(a))[0];
-      if (!scroller) return single(job, viewport());
-      await sweep(job, { scroller, from: 0, to: scroller.scrollHeight, follow: "full" });
+      const scroller = areas.find(isPage) || areas.sort((a, b) => size(b) - size(a))[0] || (scrollsSideways(page()) && page());
+      if (!scroller) return single(job);
+      await sweep(job, { scroller, across: true, follow: "full" });
     },
 
     async scroll(job) {
       const areas = scrollAreas();
-      if (!areas.length) return single(job, viewport());
+      if (!areas.length) return single(job);
       const scroller = areas.length > 1 ? await pickScroller(job, areas) : areas[0];
       if (!scroller) return;
       await paint();
-      const f = frameOf(scroller);
-      const hiddenTop = isPage(scroller) ? 0 : f.y - (scroller.getBoundingClientRect().top + scroller.clientTop);
-      await sweep(job, { scroller, from: scroller.scrollTop + hiddenTop, to: scroller.scrollHeight, follow: "scroll", asSeen: true });
+      await sweep(job, { scroller, follow: "scroll", asSeen: true });
     }
   };
 

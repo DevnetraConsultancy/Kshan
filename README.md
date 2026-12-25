@@ -27,7 +27,7 @@ Every snap is copied at once, so you can paste it straight away. The editor then
 
 ## Install
 
-1. Unzip `Kshan-v1.1.3.zip`.
+1. Unzip `Kshan-v1.2.0.zip`.
 2. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
 3. Choose **Load unpacked** and pick the `Kshan` folder.
 
@@ -59,6 +59,7 @@ db.js           Latest snap, in IndexedDB
 popup.*         Toolbar panel
 theme.css       Shared colours
 tests/run.cjs   End-to-end tests in Chromium (needs Playwright)
+tests/audit.cjs Pixel audit: every edge and join, at 100, 125, 150 and 200% screen scale
 ```
 
 `npm test` runs the tests. `npm run package` makes the folder and zip in `dist/`.

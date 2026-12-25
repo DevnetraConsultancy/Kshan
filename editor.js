@@ -35,29 +35,28 @@ async function load() {
   const frames = snap ? await KshanDB.getFrames(id) : [];
   if (!frames.length) return empty();
 
-  let k = 0;
-  let c, last;
-  const lastPart = frames.at(-1).part;
-  for (const { blob, part } of frames) {
-    const bmp = await createImageBitmap(blob);
+  // Every measure is a whole device pixel, so frames meet without scaling or gaps.
+  const parts = frames.map((f) => f.part);
+  if (!parts[0]) {
     // Protected pages have no measurements: use the whole picture.
-    const p = part || { x: 0, y: 0, w: bmp.width, h: bmp.height, dy: 0, vw: bmp.width };
-    if (!base) {
-      const s = unit = part ? bmp.width / p.vw : devicePixelRatio;
-      const w = Math.round(p.w * (part ? s : 1));
-      const h = Math.round(((lastPart || p).dy + (lastPart || p).h) * (part ? s : 1));
-      k = Math.min(1, MAX_SIDE / h, Math.sqrt(MAX_AREA / (w * h)));
-      base = new OffscreenCanvas(Math.max(1, Math.floor(w * k)), Math.max(1, Math.floor(h * k)));
-      c = base.getContext("2d", { alpha: false, willReadFrequently: true });
-      c.imageSmoothingQuality = "high";
-      last = s;
-    }
-    const s = part ? last : 1;
-    const top = Math.round(p.dy * s), bottom = Math.round((p.dy + p.h) * s);
-    c.drawImage(bmp, Math.round(p.x * s), Math.round(p.y * s), Math.round(p.w * s), bottom - top,
-      0, Math.round(top * k), base.width, Math.round(bottom * k) - Math.round(top * k));
+    const { width: w, height: h } = await createImageBitmap(frames[0].blob);
+    parts[0] = { x: 0, y: 0, w, h, dx: 0, dy: 0, unit: devicePixelRatio };
+  }
+  const w = Math.max(...parts.map((p) => p.dx + p.w)), h = Math.max(...parts.map((p) => p.dy + p.h));
+  const k = Math.min(1, MAX_SIDE / h, Math.sqrt(MAX_AREA / (w * h)));
+  const at = (n) => Math.round(n * k);
+  base = new OffscreenCanvas(Math.max(1, at(w)), Math.max(1, at(h)));
+  const c = base.getContext("2d", { alpha: false, willReadFrequently: true });
+  c.fillStyle = "#fff";
+  c.fillRect(0, 0, base.width, base.height);
+  c.imageSmoothingEnabled = k < 1;
+  c.imageSmoothingQuality = "high";
+  for (const [i, p] of parts.entries()) {
+    const bmp = await createImageBitmap(frames[i].blob);
+    c.drawImage(bmp, p.x, p.y, p.w, p.h, at(p.dx), at(p.dy), at(p.dx + p.w) - at(p.dx), at(p.dy + p.h) - at(p.dy));
     bmp.close();
   }
+  unit = parts[0].unit;
   unit *= k;
 
   document.title = `${snap.title || "Snap"} · Kshan`;
@@ -152,8 +151,9 @@ function render() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, vw, vh);
   ctx.save();
-  ctx.shadowColor = "#00000066";
-  ctx.shadowBlur = 24 * dpr;
+  // A fine edge keeps black pages apart from the black workspace.
+  ctx.strokeStyle = "#ffffff57";
+  ctx.strokeRect(o.x - 0.5, o.y - 0.5, a.w * zoom + 1, a.h * zoom + 1);
   ctx.fillStyle = "#fff";
   ctx.fillRect(o.x, o.y, a.w * zoom, a.h * zoom);
   ctx.restore();
@@ -182,9 +182,13 @@ function outline(m) {
   const b = bounds(m), p = 4 / zoom;
   ctx.setLineDash([5 / zoom, 4 / zoom]);
   ctx.lineWidth = 1.5 / zoom;
-  ctx.strokeStyle = "#2f80ff";
+  ctx.strokeStyle = "#000";
+  ctx.strokeRect(b.x - p, b.y - p, b.w + p * 2, b.h + p * 2);
+  ctx.lineDashOffset = 4.5 / zoom;
+  ctx.strokeStyle = "#fff";
   ctx.strokeRect(b.x - p, b.y - p, b.w + p * 2, b.h + p * 2);
   ctx.setLineDash([]);
+  ctx.lineDashOffset = 0;
 }
 
 function cropShade(d, a) {
@@ -192,10 +196,10 @@ function cropShade(d, a) {
   ctx.beginPath();
   ctx.rect(a.x, a.y, a.w, a.h);
   ctx.rect(r.x, r.y, r.w, r.h);
-  ctx.fillStyle = "#08090d99";
+  ctx.fillStyle = "#00000099";
   ctx.fill("evenodd");
   ctx.lineWidth = 1.5 / zoom;
-  ctx.strokeStyle = "#b9f27c";
+  ctx.strokeStyle = "#fff";
   ctx.strokeRect(r.x, r.y, r.w, r.h);
 }
 

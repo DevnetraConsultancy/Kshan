@@ -18,8 +18,8 @@ header button { height: 32px; padding: 0 13px; border-radius: 9px; font-weight: 
 #save { border-radius: 8px 0 0 8px; }
 #more { padding: 0 7px; border-left: 1px solid var(--line); border-radius: 0 8px 8px 0; display: grid; place-items: center; }
 #more svg { width: 16px; }
-.primary { min-width: 84px; background: linear-gradient(#ffffff33, transparent 60%), var(--accent); color: var(--accent-ink); box-shadow: inset 0 1px 0 #ffffff80; }
-.primary:hover { filter: brightness(1.07); }
+.primary { min-width: 84px; background: var(--accent); color: var(--accent-ink); }
+.primary:hover { background: #ffffffd9; }
 .menu { position: absolute; right: 0; top: 40px; width: 176px; padding: 5px; border-radius: 12px; background: var(--raised); }
 .menu button { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 0 10px; border-radius: 8px; }
 .menu button:hover, .menu button:focus-visible { background: var(--hover); }
@@ -56,3 +56,4 @@ header button { height: 32px; padding: 0 13px; border-radius: 9px; font-weight: 
   white-space: pre; font-weight: 600; line-height: 1.25; z-index: 1; min-width: 20px; field-sizing: content;
 }
 @media (max-width: 720px) { .dock { max-width: calc(100vw - 16px); overflow-x: auto; } }
+.colors button:focus-visible { outline-offset: -3px; }

@@ -124,8 +124,8 @@ async function finish(tab, msg) {
   });
 }
 
-async function badge(text, color = "#000000") {
-  await chrome.action.setBadgeBackgroundColor({ color });
+async function badge(text) {
+  await chrome.action.setBadgeBackgroundColor({ color: "#000000" });
   await chrome.action.setBadgeTextColor({ color: "#ffffff" });
   await chrome.action.setBadgeText({ text });
 }
@@ -133,7 +133,7 @@ async function badge(text, color = "#000000") {
 async function failed(e) {
   console.debug("Kshan:", e);
   await chrome.action.setTitle({ title: `Kshan could not take the snap: ${e?.message || e}` });
-  await badge("!", "#c81e3a");
+  await badge("!");
   await sleep(4000);
   await badge("");
   await chrome.action.setTitle({ title: "Kshan" });

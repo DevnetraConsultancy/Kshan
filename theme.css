@@ -1,38 +1,19 @@
 /*! Kshan © 2026 Devnetra Consultancy. Released under the MIT License; see LICENSE.txt. */
 :root {
   color-scheme: dark;
-  --bg: #0b0c10; --solid: #16181f; --raised: #1e2129; --hover: #ffffff12;
-  --text: #f4f5f7; --muted: #c3c7d0; --faint: #a3a8b3; --line: #ffffff17; --line-strong: #ffffff2b;
-  --accent: #b9f27c; --accent-ink: #17210d; --danger: #ff8d9d;
-  --glass: #14171f8c; --tile: linear-gradient(150deg, #ffffff33, #ffffff0f 42%, #ffffff1f); --tone: saturate(1.7) brightness(.56);
-  --rim: inset 0 1px 0 #ffffff73, inset 1px 0 0 #ffffff2e, inset 0 -1px 0 #ffffff14, inset 0 0 14px #ffffff0d;
-  --glow-a: #5c9430b8; --glow-b: #1c7196b8; --glow-c: #5a48b8a6;
-  --shadow: 0 10px 34px #00000073; --ease: cubic-bezier(.2,.8,.2,1);
-}
-@media (prefers-color-scheme: light) {
-  :root {
-    color-scheme: light;
-    --bg: #eef0f2; --solid: #fff; --raised: #f2f3f5; --hover: #1418200f;
-    --text: #16181d; --muted: #444954; --faint: #555a65; --line: #1418201a; --line-strong: #14182033;
-    --accent: #4a7226; --accent-ink: #fff; --danger: #c81e3a; --shadow: 0 10px 34px #14182033;
-    --glass: #ffffffa8; --tile: linear-gradient(150deg, #ffffffd9, #ffffff73 45%, #ffffffa6); --tone: saturate(1.6) brightness(1.12);
-    --rim: inset 0 1px 0 #fff, inset 1px 0 0 #ffffffb3, inset 0 -1px 0 #14182014, inset 0 0 14px #ffffff66;
-    --glow-a: #a9dc7a; --glow-b: #9fd6ea; --glow-c: #cfc6f5;
-  }
+  /* Pure black and white only. Softer tones are white at lower strength. */
+  --bg: #000; --solid: #000; --raised: #000; --hover: #ffffff1f;
+  --text: #fff; --muted: #ffffffc7; --faint: #ffffff9e; --line: #ffffff2e; --line-strong: #ffffff57;
+  --accent: #fff; --accent-ink: #000; --danger: #fff;
+  --glass: #000000d1; --tile: linear-gradient(160deg, #ffffff1c, #ffffff05 42%, #ffffff0d); --tone: grayscale(1) brightness(.5);
+  --rim: inset 0 1px 0 #ffffff5c, inset 0 -1px 0 #ffffff14;
+  --shadow: 0 10px 34px #000000a6; --ease: cubic-bezier(.2,.8,.2,1);
 }
 *, ::before, ::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body {
   margin: 0; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased;
   font: 13px/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
-}
-/* Soft light behind the glass, so there is something for it to catch. */
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background:
-    radial-gradient(78% 52% at 18% 22%, var(--glow-a), transparent 72%),
-    radial-gradient(74% 56% at 94% 46%, var(--glow-b), transparent 72%),
-    radial-gradient(90% 50% at 26% 92%, var(--glow-c), transparent 72%);
 }
 .glass {
   background: var(--glass); border: 1px solid var(--line-strong); box-shadow: var(--rim), var(--shadow);

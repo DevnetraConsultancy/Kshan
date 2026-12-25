@@ -19,11 +19,9 @@ h1 { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: -.2px; flex: 
 }
 .modes button:hover { border-color: var(--line-strong); }
 .modes button:active { transform: scale(.975); }
-/* The chosen tile lights up from inside, so nothing spills into the gaps. */
-.modes button:focus-visible {
-  outline: 0; border-color: color-mix(in srgb, var(--accent) 90%, transparent);
-  box-shadow: var(--rim), inset 0 0 16px color-mix(in srgb, var(--accent) 22%, transparent), 0 3px 10px #0000001a;
-}
+/* The chosen tile turns white, so it is clear at a glance and nothing spills into the gaps. */
+.modes button:focus-visible { outline: 0; background: #fff; border-color: #fff; color: #000; box-shadow: none; --accent: #000; --faint: #0000009e; }
+.modes button:focus-visible kbd { color: #000; border-color: #00000057; }
 .modes button > * { pointer-events: none; }
 .modes svg { width: 41px; height: 28px; margin-left: -4px; }
 .name { grid-column: 1 / -1; grid-row: 2; font-weight: 600; }
@@ -47,6 +45,7 @@ kbd {
   background: #fff; transition: transform .18s var(--ease);
 }
 .auto input:checked { background: var(--accent); }
+.auto input:checked::before { background: #000; }
 .auto input:checked::before { transform: translateX(12px); }
 
 footer { margin-top: 9px; text-align: center; font-size: 11px; color: var(--faint); }

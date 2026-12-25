@@ -3,5 +3,5 @@
   "private": true,
   "license": "MIT",
   "author": "Devnetra Consultancy",
-  "scripts": { "test": "node tests/run.cjs", "package": "sh tools/package.sh" }
+  "scripts": { "test": "node tests/run.cjs", "audit": "node tests/audit.cjs", "package": "sh tools/package.sh" }
 }
