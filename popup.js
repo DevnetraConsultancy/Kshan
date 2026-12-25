@@ -11,11 +11,6 @@ async function snap(mode) {
 }
 
 for (const b of buttons) b.onclick = () => snap(b.dataset.mode);
-// The shine on a tile follows the pointer.
-for (const b of buttons) {
-  b.onpointermove = (e) => { b.style.setProperty("--x", `${e.offsetX}px`); b.style.setProperty("--y", `${e.offsetY}px`); };
-  b.onpointerleave = () => { b.style.removeProperty("--x"); b.style.removeProperty("--y"); };
-}
 addEventListener("keydown", (e) => {
   if (e.ctrlKey || e.altKey || e.metaKey) return;
   const b = buttons[Number(e.key) - 1];

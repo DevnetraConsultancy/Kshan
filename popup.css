@@ -1,51 +1,38 @@
 /*! Kshan © 2026 Devnetra Consultancy. Released under the MIT License; see LICENSE.txt. */
 body { width: 264px; padding: 10px; user-select: none; }
-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
-h1 { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: -.2px; flex: 1; }
+header { display: flex; align-items: center; margin: 0 0 8px; }
+.mark { margin-left: 5px; }
+h1 { flex: 1; margin: 0 0 0 3px; font-size: 14px; font-weight: 600; }
 
-.delay { display: flex; padding: 2px; border-radius: 9px; background: var(--tile); border: 1px solid var(--line); box-shadow: var(--rim); }
+.delay { display: flex; }
 .delay input { position: absolute; opacity: 0; pointer-events: none; }
-.delay span { display: block; padding: 4px 8px; border-radius: 7px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; }
-.delay span:hover { color: var(--text); }
-.delay :checked + span { background: var(--text); color: var(--bg); }
-.delay :focus-visible + span { outline: 2px solid var(--accent); outline-offset: 1px; }
+.delay span { display: block; padding: 4px 8px; border-radius: 7px; font-size: 12px; color: var(--faint); cursor: pointer; }
+.delay span:hover, .delay :checked + span { color: var(--ink); }
+.delay :checked + span { background: var(--fill-strong); }
+.delay :focus-visible + span { outline: 1px solid var(--ink); }
 
-.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .modes button {
-  display: grid; grid-template-columns: 1fr auto; align-items: start; row-gap: 7px; padding: 9px 10px 8px;
-  text-align: left; border-radius: 13px; border: 1px solid var(--line); box-shadow: var(--rim), 0 3px 10px #0000001a;
-  background: radial-gradient(90px circle at var(--x, 50%) var(--y, -80px), #ffffff33, transparent), var(--tile);
-  transition: border-color .15s, transform .15s var(--ease);
+  display: grid; grid-template-columns: 1fr auto; align-items: start; row-gap: 8px; padding: 11px 12px 10px;
+  text-align: left; border-radius: 12px; background: var(--fill); color: var(--muted); transition: background .15s, color .15s;
 }
-.modes button:hover { border-color: var(--line-strong); }
-.modes button:active { transform: scale(.975); }
-/* The chosen tile turns white, so it is clear at a glance and nothing spills into the gaps. */
-.modes button:focus-visible { outline: 0; background: #fff; border-color: #fff; color: #000; box-shadow: none; --accent: #000; --faint: #0000009e; }
-.modes button:focus-visible kbd { color: #000; border-color: #00000057; }
+.modes button:hover, .modes button:focus-visible { outline: 0; background: var(--fill-strong); color: var(--ink); }
 .modes button > * { pointer-events: none; }
-.modes svg { width: 41px; height: 28px; margin-left: -4px; }
-.name { grid-column: 1 / -1; grid-row: 2; font-weight: 600; }
-.page { stroke: var(--faint); stroke-dasharray: 2.5 3.5; stroke-width: 1.4; }
-.hot { stroke: var(--accent); fill: color-mix(in srgb, var(--accent) 15%, transparent); }
-.cross { stroke: var(--accent); stroke-width: 1.5; }
-kbd {
-  min-width: 19px; padding: 3px 5px; border-radius: 5px; border: 1px solid var(--line-strong); text-align: center;
-  font: 600 11px/1 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: var(--muted);
-}
+.modes svg { width: 24px; height: 24px; margin-left: -3px; stroke-width: 1.5; }
+.name { grid-column: 1 / -1; grid-row: 2; font-weight: 500; }
+kbd { font: 11px/1 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: var(--faint); }
 
-.auto { margin: 10px 0 0; padding: 1px 10px; border-radius: 14px; background: var(--tile); border: 1px solid var(--line); box-shadow: var(--rim); }
-.auto label { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; cursor: pointer; }
-.auto label + label { border-top: 1px solid var(--line); }
+.auto { margin: 6px 0 0; padding: 0 12px; }
+.auto label { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; cursor: pointer; }
 .auto input {
-  appearance: none; width: 30px; height: 18px; margin: 0; border-radius: 9px; background: var(--line-strong);
+  appearance: none; width: 28px; height: 16px; margin: 0; border-radius: 8px; background: var(--fill-strong);
   position: relative; cursor: pointer; transition: background .15s;
 }
 .auto input::before {
-  content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%;
-  background: #fff; transition: transform .18s var(--ease);
+  content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--muted); transition: transform .18s var(--ease), background .15s;
 }
-.auto input:checked { background: var(--accent); }
-.auto input:checked::before { background: #000; }
-.auto input:checked::before { transform: translateX(12px); }
+.auto input:checked { background: var(--ink); }
+.auto input:checked::before { background: var(--paper); transform: translateX(12px); }
 
-footer { margin-top: 9px; text-align: center; font-size: 11px; color: var(--faint); }
+footer { margin: 5px 0 1px; text-align: center; font-size: 11px; color: var(--faint); }

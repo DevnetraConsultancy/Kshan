@@ -2,6 +2,10 @@
 
 All notable changes to Kshan. Dates are in YYYY-MM-DD.
 
+## 1.3.0 — 2026-12-25
+- A plain, flat black interface: no gradients, glass, bright edges or boxes around things. The chosen tile is only a little lighter.
+- Simpler icons, and quieter secondary text.
+
 ## 1.2.0 — 2026-12-25
 - Fixed: Full Page cut off the right side of pages wider than the window. It now takes the whole width.
 - Fixed: at 125% and 150% screen scale, or with the page zoomed, a snap could lose or gain one pixel at the right edge, the last row or a join. All positions are now whole device pixels.

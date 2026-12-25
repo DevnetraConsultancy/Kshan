@@ -1,58 +1,57 @@
 /*! Kshan © 2026 Devnetra Consultancy. Released under the MIT License; see LICENSE.txt. */
 html, body { height: 100%; overflow: hidden; }
 body { position: relative; }
-header { position: fixed; inset: 8px 8px auto; display: flex; align-items: center; gap: 8px; padding: 6px 7px 6px 9px; border-radius: 17px; z-index: 3; }
+header { position: fixed; inset: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--paper); z-index: 3; }
 .about { flex: 1; min-width: 0; margin-left: 3px; }
 h1, .about p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-h1 { font-size: 13px; font-weight: 650; }
+h1 { font-size: 13px; font-weight: 600; }
 .about p { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 header button { height: 32px; padding: 0 13px; border-radius: 9px; font-weight: 600; white-space: nowrap; }
 .plain { color: var(--muted); font-variant-numeric: tabular-nums; }
-.plain:hover { background: var(--hover); color: var(--text); }
+.plain:hover { background: var(--fill); color: var(--ink); }
 .icon { width: 34px; padding: 0 !important; display: grid; place-items: center; }
 .icon svg { width: 18px; }
-#discard:hover { color: var(--danger); }
-.split { position: relative; display: flex; border: 1px solid var(--line-strong); border-radius: 9px; }
-.split > button { height: 30px; }
-.split > button:hover { background: var(--hover); }
-#save { border-radius: 8px 0 0 8px; }
-#more { padding: 0 7px; border-left: 1px solid var(--line); border-radius: 0 8px 8px 0; display: grid; place-items: center; }
+#discard:hover { color: var(--ink); }
+.split { position: relative; display: flex; border-radius: 9px; background: var(--fill); }
+.split > button:hover { background: var(--fill); }
+#save { border-radius: 9px 0 0 9px; }
+#more { padding: 0 7px; border-radius: 0 9px 9px 0; display: grid; place-items: center; }
 #more svg { width: 16px; }
-.primary { min-width: 84px; background: var(--accent); color: var(--accent-ink); }
-.primary:hover { background: #ffffffd9; }
-.menu { position: absolute; right: 0; top: 40px; width: 176px; padding: 5px; border-radius: 12px; background: var(--raised); }
+.primary { min-width: 84px; background: var(--ink); color: var(--paper); }
+.primary:hover { background: color-mix(in srgb, var(--ink) 85%, var(--paper)); }
+.menu { position: absolute; right: 0; top: 40px; width: 176px; padding: 5px; border-radius: 12px; background: var(--paper); border: 1px solid var(--line); }
 .menu button { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 0 10px; border-radius: 8px; }
-.menu button:hover, .menu button:focus-visible { background: var(--hover); }
+.menu button:hover, .menu button:focus-visible { background: var(--fill); }
 .menu small { font-size: 12px; font-weight: 400; color: var(--muted); }
 
-#view { height: 100%; overflow: auto; scrollbar-gutter: stable; outline: 0; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+#view { height: 100%; overflow: auto; scrollbar-gutter: stable; outline: 0; scrollbar-width: thin; scrollbar-color: var(--fill-strong) transparent; }
 #sizer { position: relative; min-width: 100%; min-height: 100%; }
 #stage { position: sticky; left: 0; top: 0; display: block; touch-action: none; }
 
 .dock {
   position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; align-items: center; gap: 6px;
-  padding: 5px; border-radius: 20px; z-index: 2;
+  padding: 5px; border-radius: 16px; z-index: 2; background: var(--paper); border: 1px solid var(--line);
 }
 .dock i { width: 1px; height: 22px; background: var(--line); }
 .tools, .colors { display: flex; gap: 2px; }
 .colors { gap: 0; }
-.dock button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 14px; color: var(--muted); transition: background .12s, color .12s; }
-.dock button:hover { background: var(--hover); color: var(--text); }
+.dock button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 11px; color: var(--muted); transition: background .12s, color .12s; }
+.dock button:hover { background: var(--fill); color: var(--ink); }
 .dock button:disabled { opacity: .35; pointer-events: none; }
 .dock svg { width: 19px; height: 19px; }
-.tools button[aria-pressed=true] { background: var(--text); color: var(--bg); }
+.tools button[aria-pressed=true] { background: var(--fill-strong); color: var(--ink); }
 .colors button { width: 25px; border-radius: 8px; }
-.colors b { width: 15px; height: 15px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px var(--line-strong); }
-.colors [aria-checked=true] b { box-shadow: 0 0 0 2px var(--solid), 0 0 0 4px var(--text); }
+.colors b { width: 15px; height: 15px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px var(--fill-strong); }
+.colors [aria-checked=true] b { box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--ink); }
 #size b { width: var(--d, 8px); height: var(--d, 8px); border-radius: 50%; background: currentColor; transition: width .15s var(--ease), height .15s var(--ease); }
 
 .toast {
   position: fixed; left: 50%; bottom: 70px; transform: translate(-50%, 8px); max-width: min(560px, 90vw); padding: 9px 14px; border-radius: 11px;
-  background: var(--text); color: var(--bg); font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s var(--ease); z-index: 3;
+  background: var(--ink); color: var(--paper); font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s var(--ease); z-index: 3;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 .typing {
-  position: fixed; margin: 0; padding: 0; border: 0; outline: 1px dashed var(--accent); outline-offset: 4px; background: none; resize: none; overflow: hidden;
+  position: fixed; margin: 0; padding: 0; border: 0; outline: 1px dashed var(--ink); outline-offset: 4px; background: none; resize: none; overflow: hidden;
   white-space: pre; font-weight: 600; line-height: 1.25; z-index: 1; min-width: 20px; field-sizing: content;
 }
 @media (max-width: 720px) { .dock { max-width: calc(100vw - 16px); overflow-x: auto; } }

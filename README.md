@@ -27,7 +27,7 @@ Every snap is copied at once, so you can paste it straight away. The editor then
 
 ## Install
 
-1. Unzip `Kshan-v1.2.0.zip`.
+1. Unzip `Kshan-v1.3.0.zip`.
 2. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
 3. Choose **Load unpacked** and pick the `Kshan` folder.
 
@@ -53,7 +53,6 @@ manifest.json   Manifest V3
 background.js   Starts snaps, takes frames, opens the editor
 capture.js      Runs in the page: area picker, scrolling, pinned bars
 editor.*        Joins frames, mark-up, copy and save
-glass.js        Glass lens on the editor bars
 pdf.js          PDF writer
 db.js           Latest snap, in IndexedDB
 popup.*         Toolbar panel

@@ -6,7 +6,7 @@ const id = query.get("id");
 const fresh = query.has("new");
 
 const MAX_SIDE = 65000, MAX_AREA = 160e6;
-const PAD = 16, TOP = 70, DOCK = 66;
+const PAD = 16, TOP = 60, DOCK = 66;
 const COLORS = { Red: "#ff3b4e", Yellow: "#ffc700", Green: "#23b26d", Blue: "#2f80ff", Black: "#0b0c10", White: "#ffffff" };
 const TOOLS = [
   ["move", "V", "Move a Mark", '<path d="M6 4l12 7-5.2 1.3L10 18z"/>'],
@@ -152,7 +152,7 @@ function render() {
   ctx.clearRect(0, 0, vw, vh);
   ctx.save();
   // A fine edge keeps black pages apart from the black workspace.
-  ctx.strokeStyle = "#ffffff57";
+  ctx.strokeStyle = "#ffffff2e";
   ctx.strokeRect(o.x - 0.5, o.y - 0.5, a.w * zoom + 1, a.h * zoom + 1);
   ctx.fillStyle = "#fff";
   ctx.fillRect(o.x, o.y, a.w * zoom, a.h * zoom);
@@ -628,8 +628,6 @@ view.addEventListener("wheel", (e) => {
   e.preventDefault();
   setZoom(zoom * Math.exp(-e.deltaY * 0.0022), e);
 }, { passive: false });
-kshanGlass($("#bar"), "lens-bar");
-kshanGlass($("#dock"), "lens-dock");
 // Fitting changes the page size, so it waits for the next frame instead of looping inside this one.
 let fitting = 0;
 new ResizeObserver(() => {

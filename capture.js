@@ -22,23 +22,23 @@ globalThis.__kshan ??= (() => {
       z-index:2147483647!important;pointer-events:none!important;display:block!important}
     *{box-sizing:border-box}
     .cover{position:fixed;inset:0;pointer-events:auto;cursor:crosshair;touch-action:none;user-select:none}
-    .box{position:fixed;left:0;top:0;border-radius:3px;outline:1.5px solid #fff;
-      box-shadow:0 0 0 2.5px #000,0 0 0 200vmax #00000080;pointer-events:none}
+    .box{position:fixed;left:0;top:0;border-radius:3px;outline:1px solid #fff;
+      box-shadow:0 0 0 2px #000,0 0 0 200vmax #00000080;pointer-events:none}
     .box.snap{transition:transform .12s cubic-bezier(.2,.8,.2,1),width .12s cubic-bezier(.2,.8,.2,1),height .12s cubic-bezier(.2,.8,.2,1)}
     .tag,.pill{font:600 12px/1 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:#fff;
-      background:#000000d1;border:1px solid #ffffff57;backdrop-filter:blur(14px) grayscale(1) brightness(.5);font-variant-numeric:tabular-nums;white-space:nowrap}
+      background:#000;font-variant-numeric:tabular-nums;white-space:nowrap}
     .tag{position:fixed;left:0;top:0;padding:6px 8px;border-radius:7px;pointer-events:none}
     .pill{position:fixed;left:50%;top:8px;transform:translateX(-50%);height:44px;display:flex;align-items:center;gap:10px;
-      padding:0 7px 0 8px;border-radius:16px;box-shadow:inset 0 1px 0 #ffffff59,inset 0 0 12px #ffffff12,0 4px 12px #00000059;pointer-events:auto;overflow:hidden}
+      padding:0 7px 0 8px;border-radius:14px;box-shadow:0 0 0 1px #ffffff24;pointer-events:auto;overflow:hidden}
     .pill.low{top:auto;bottom:24px;pointer-events:none;padding-right:14px}
-    .mark{flex:none;width:28px;height:28px;border-radius:22%;box-shadow:0 0 0 1px #ffffff33}
+    .mark{flex:none;width:28px;height:28px;border-radius:22%}
     .text{min-width:96px}
-    kbd{font:600 11px/1 inherit;font-family:inherit;color:#ffffffc7;border:1px solid #ffffff2b;border-radius:5px;padding:3px 5px;margin-right:5px}
-    .hint{color:#ffffffc7;font-weight:500}
+    kbd{font:600 11px/1 inherit;font-family:inherit;color:#fff;margin-right:6px}
+    .hint{color:#ffffffb8;font-weight:500}
     button{all:unset;cursor:pointer;height:30px;padding:0 12px;border-radius:8px;display:grid;place-items:center;font:inherit}
     button:focus-visible{outline:2px solid #fff;outline-offset:1px}
     .keep{background:#fff;color:#000}
-    .drop{color:#ffffffc7;padding:0 8px}.drop:hover{color:#fff}
+    .drop{color:#ffffffb8;padding:0 8px}.drop:hover{color:#fff}
     .bar{position:absolute;left:0;bottom:0;height:2px;background:#fff;width:0;transition:width .3s}
     @media (prefers-reduced-motion:reduce){*{transition:none!important}}`;
 
