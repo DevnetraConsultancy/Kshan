@@ -79,6 +79,7 @@ No account, no upload, no tracking. Kshan makes no network requests at all.
 <td width="50%" valign="top">
 
 **Capture**
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/component.svg"><img src="docs/icons/light/component.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Smart blocks**: point at a card, picture or table and click<br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/panel-right.svg"><img src="docs/icons/light/panel-right.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Inner panels**: works in apps that scroll a panel, not the page<br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/move-horizontal.svg"><img src="docs/icons/light/move-horizontal.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Wide pages**: Full Page takes the whole width too<br>
@@ -90,6 +91,7 @@ No account, no upload, no tracking. Kshan makes no network requests at all.
 <td width="50%" valign="top">
 
 **Mark Up**
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/move-up-right.svg"><img src="docs/icons/light/move-up-right.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Arrow, box, pen and text**<br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/highlighter.svg"><img src="docs/icons/light/highlighter.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Highlighter** that keeps the words readable<br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/list-ordered.svg"><img src="docs/icons/light/list-ordered.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Numbered steps** that count by themselves<br>
@@ -103,6 +105,7 @@ No account, no upload, no tracking. Kshan makes no network requests at all.
 <td width="50%" valign="top">
 
 **Save and Share**
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/copy-check.svg"><img src="docs/icons/light/copy-check.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Copied automatically**, and copied again when you ask<br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/save.svg"><img src="docs/icons/light/save.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **PNG, JPG or PDF**<br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/download.svg"><img src="docs/icons/light/download.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Save Automatically**, if you want every snap as a file<br>
@@ -112,6 +115,7 @@ No account, no upload, no tracking. Kshan makes no network requests at all.
 <td width="50%" valign="top">
 
 **Quick to Use**
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/keyboard.svg"><img src="docs/icons/light/keyboard.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **A key for each snap**, and you can change them<br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/repeat.svg"><img src="docs/icons/light/repeat.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Enter repeats** your last kind of snap from the menu<br>
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/mouse-pointer-click.svg"><img src="docs/icons/light/mouse-pointer-click.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Right-click menu** on any page<br>
