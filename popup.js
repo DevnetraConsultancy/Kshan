@@ -35,6 +35,6 @@ chrome.storage.local.get({ autoCopy: true, autoSave: false, lastMode: "area" }).
 chrome.commands.getAll().then((list) => {
   for (const { name, shortcut } of list) {
     const b = buttons.find((x) => x.dataset.mode === name);
-    if (b) b.title = shortcut ? `${shortcut} works on any page` : "Set a shortcut at chrome://extensions/shortcuts";
+    if (b) b.title = shortcut ? `Shortcut: ${shortcut}` : "Set a Shortcut at chrome://extensions/shortcuts";
   }
 });

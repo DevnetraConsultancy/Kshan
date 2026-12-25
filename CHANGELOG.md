@@ -2,6 +2,10 @@
 
 All notable changes to Kshan. Dates are in YYYY-MM-DD.
 
+## 1.1.3 — 2026-12-25
+- Smaller tiles in the menu with more room between them, and a chosen tile that lights up from inside.
+- Labels use Title Case.
+
 ## 1.1.2 — 2026-12-25
 - Fixed: the logo in the menu could show as a broken picture. It is now part of the page, not a separate file.
 

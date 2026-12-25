@@ -9,15 +9,15 @@ const MAX_SIDE = 65000, MAX_AREA = 160e6;
 const PAD = 16, TOP = 70, DOCK = 66;
 const COLORS = { Red: "#ff3b4e", Yellow: "#ffc700", Green: "#23b26d", Blue: "#2f80ff", Black: "#0b0c10", White: "#ffffff" };
 const TOOLS = [
-  ["move", "V", "Move a mark", '<path d="M6 4l12 7-5.2 1.3L10 18z"/>'],
+  ["move", "V", "Move a Mark", '<path d="M6 4l12 7-5.2 1.3L10 18z"/>'],
   ["crop", "C", "Crop", '<path d="M7 3v14h14M3 7h14v14"/>'],
   ["arrow", "A", "Arrow", '<path d="M5 19 19 5M10 5h9v9"/>'],
   ["box", "R", "Box", '<rect x="4" y="6" width="16" height="12" rx="2"/>'],
   ["pen", "P", "Pen", '<path d="M4 16c3-8 6-10 7-8s-4 9-1 9 4-6 6-6 0 5 4 4"/>'],
   ["marker", "M", "Highlighter", '<path d="m9 14 7.5-9.5 3.5 3L12.5 17H9zM4 20h16"/>'],
   ["text", "T", "Text", '<path d="M5 7V5h14v2M12 5v14M9.5 19h5"/>'],
-  ["step", "N", "Numbered step", '<circle cx="12" cy="12" r="8"/><path d="m10.5 9.5 2-1.2V16"/>'],
-  ["hide", "H", "Hide private details", '<path d="M4 4l16 16M9.5 5.6A9.6 9.6 0 0 1 12 5.3c5 0 8 4.2 9 6.7a13 13 0 0 1-2.6 3.7M6.3 7.5A13 13 0 0 0 3 12c1 2.5 4 6.7 9 6.7 1.5 0 2.8-.4 4-1M10 10.2a2.7 2.7 0 0 0 3.8 3.8"/>']
+  ["step", "N", "Numbered Step", '<circle cx="12" cy="12" r="8"/><path d="m10.5 9.5 2-1.2V16"/>'],
+  ["hide", "H", "Hide Private Details", '<path d="M4 4l16 16M9.5 5.6A9.6 9.6 0 0 1 12 5.3c5 0 8 4.2 9 6.7a13 13 0 0 1-2.6 3.7M6.3 7.5A13 13 0 0 0 3 12c1 2.5 4 6.7 9 6.7 1.5 0 2.8-.4 4-1M10 10.2a2.7 2.7 0 0 0 3.8 3.8"/>']
 ];
 const SIZES = [2.5, 4, 7];
 
@@ -547,7 +547,7 @@ function syncDock() {
   for (const b of $("#tools").children) b.ariaPressed = String(b.dataset.tool === tool);
   for (const b of $("#colors").children) b.ariaChecked = String(b.dataset.color === color);
   $("#size").style.setProperty("--d", `${[5, 9, 14][sizeAt]}px`);
-  $("#size").ariaLabel = `Line size: ${["small", "medium", "large"][sizeAt]}`;
+  $("#size").ariaLabel = `Line Size: ${["Small", "Medium", "Large"][sizeAt]}`;
 }
 for (const [name, key, label, icon] of TOOLS) {
   const b = document.createElement("button");

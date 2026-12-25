@@ -264,7 +264,7 @@ globalThis.__kshan ??= (() => {
 
   function progress(job) {
     const ui = overlay(`<div class="pill" role="status">${LOGO}<span class="text"></span>
-      <button class="keep" title="Enter">Stop and keep</button><button class="drop" title="Esc">Cancel</button><i class="bar"></i></div>`);
+      <button class="keep" title="Enter">Stop and Keep</button><button class="drop" title="Esc">Cancel</button><i class="bar"></i></div>`);
     ui.$(".keep").onclick = () => { job.stop = "keep"; };
     ui.$(".drop").onclick = () => { job.stop = "cancel"; };
     return {
@@ -288,8 +288,8 @@ globalThis.__kshan ??= (() => {
   function pickArea(job) {
     return new Promise((resolve) => {
       const ui = overlay(`<div class="cover"><div class="box snap"></div><div class="tag" hidden></div>
-        <div class="pill low">${LOGO}<span><span class="hint">Drag an area, or click a block</span></span>
-        <span><kbd>Enter</kbd><span class="hint">Visible view</span></span><span><kbd>Esc</kbd><span class="hint">Cancel</span></span></div></div>`);
+        <div class="pill low">${LOGO}<span><span class="hint">Drag an Area, or Click a Block</span></span>
+        <span><kbd>Enter</kbd><span class="hint">Visible View</span></span><span><kbd>Esc</kbd><span class="hint">Cancel</span></span></div></div>`);
       const cover = ui.$(".cover"), box = ui.$(".box"), tag = ui.$(".tag"), pill = ui.$(".pill");
       let from = null, mouse = null, target = null, raf = 0;
       place(box, { x: innerWidth / 2, y: innerHeight / 2, w: 0, h: 0 });
@@ -385,7 +385,7 @@ globalThis.__kshan ??= (() => {
   function pickScroller(job, areas) {
     return new Promise((resolve) => {
       const ui = overlay(`<div class="cover" style="cursor:pointer"><div class="box snap"></div>
-        <div class="pill low">${LOGO}<span class="hint">Click the part to scroll and snap</span>
+        <div class="pill low">${LOGO}<span class="hint">Click the Part to Scroll and Snap</span>
         <span><kbd>Esc</kbd><span class="hint">Cancel</span></span></div></div>`);
       const cover = ui.$(".cover"), box = ui.$(".box");
       let chosen = areas[0];

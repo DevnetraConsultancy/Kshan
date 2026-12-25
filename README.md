@@ -17,8 +17,8 @@
 | Snap | Key | What it does |
 | --- | --- | --- |
 | **Area** | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>1</kbd> | Drag any area, or click a block. Drag to the screen edge to go past it. |
-| **Visible view** | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>2</kbd> | What you see now. |
-| **Full page** | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>3</kbd> | Top to bottom, scrolled for you. |
+| **Visible View** | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>2</kbd> | What you see now. |
+| **Full Page** | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>3</kbd> | Top to bottom, scrolled for you. |
 | **Scroll** | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>4</kbd> | Starts where you are and scrolls until you press Enter. Works on chats, feeds and side panels. |
 
 Every snap is copied at once, so you can paste it straight away. The editor then offers crop, arrow, box, pen, highlighter, text, numbered steps and hide, and saves PNG, JPG or PDF.
@@ -27,7 +27,7 @@ Every snap is copied at once, so you can paste it straight away. The editor then
 
 ## Install
 
-1. Unzip `Kshan-v1.1.2.zip`.
+1. Unzip `Kshan-v1.1.3.zip`.
 2. Open `chrome://extensions` (or `edge://extensions`) and turn on **Developer mode**.
 3. Choose **Load unpacked** and pick the `Kshan` folder.
 

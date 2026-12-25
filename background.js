@@ -3,10 +3,10 @@
 importScripts("db.js");
 
 const MODES = {
-  area: "Snap an area",
-  visible: "Snap the visible view",
-  full: "Snap the full page",
-  scroll: "Snap while scrolling"
+  area: "Snap an Area",
+  visible: "Snap the Visible View",
+  full: "Snap the Full Page",
+  scroll: "Snap While Scrolling"
 };
 // Chrome allows two captures per second.
 const CAPTURE_GAP = 520;
