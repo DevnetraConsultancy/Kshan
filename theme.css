@@ -1,10 +1,10 @@
 /*! Kshan © 2026 Devnetra Consultancy. Released under the MIT License; see LICENSE.txt. */
 :root {
-  color-scheme: dark;
+  color-scheme: light;
   /* Two colours only, black and white. Quieter parts are the ink at lower strength. */
-  --paper: #000; --ink: #fff;
-  --muted: color-mix(in srgb, var(--ink) 72%, var(--paper)); --faint: color-mix(in srgb, var(--ink) 52%, var(--paper));
-  --fill: color-mix(in srgb, var(--ink) 8%, transparent); --fill-strong: color-mix(in srgb, var(--ink) 16%, transparent);
+  --paper: #fff; --ink: #000;
+  --muted: color-mix(in srgb, var(--ink) 72%, var(--paper)); --faint: color-mix(in srgb, var(--ink) 60%, var(--paper));
+  --fill: color-mix(in srgb, var(--ink) 8%, transparent); --fill-strong: color-mix(in srgb, var(--ink) 14%, transparent);
   --line: color-mix(in srgb, var(--ink) 14%, transparent);
   --ease: cubic-bezier(.2,.8,.2,1);
 }

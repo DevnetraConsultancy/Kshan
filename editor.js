@@ -151,8 +151,8 @@ function render() {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, vw, vh);
   ctx.save();
-  // A fine edge keeps black pages apart from the black workspace.
-  ctx.strokeStyle = "#ffffff2e";
+  // A fine edge keeps white pages apart from the white workspace.
+  ctx.strokeStyle = "#0000002e";
   ctx.strokeRect(o.x - 0.5, o.y - 0.5, a.w * zoom + 1, a.h * zoom + 1);
   ctx.fillStyle = "#fff";
   ctx.fillRect(o.x, o.y, a.w * zoom, a.h * zoom);

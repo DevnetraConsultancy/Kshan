@@ -2,6 +2,9 @@
 
 All notable changes to Kshan. Dates are in YYYY-MM-DD.
 
+## 1.4.0 — 2026-12-25
+- The interface is white with black, still flat and plain. The logo stays white on black.
+
 ## 1.3.0 — 2026-12-25
 - A plain, flat black interface: no gradients, glass, bright edges or boxes around things. The chosen tile is only a little lighter.
 - Simpler icons, and quieter secondary text.

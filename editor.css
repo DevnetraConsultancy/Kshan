@@ -1,7 +1,7 @@
 /*! Kshan © 2026 Devnetra Consultancy. Released under the MIT License; see LICENSE.txt. */
 html, body { height: 100%; overflow: hidden; }
 body { position: relative; }
-header { position: fixed; inset: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--paper); z-index: 3; }
+header { position: fixed; inset: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--paper); border-bottom: 1px solid var(--line); z-index: 3; }
 .about { flex: 1; min-width: 0; margin-left: 3px; }
 h1, .about p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 h1 { font-size: 13px; font-weight: 600; }
