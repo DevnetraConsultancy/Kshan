@@ -38,19 +38,19 @@
 <tr>
 <td width="33%" valign="top">
 
-### <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/zap.svg"><img src="docs/icons/light/zap.svg" width="20" height="20" align="center" alt=""></picture> One Click
+### <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/zap.svg"><img src="docs/icons/light/zap.svg" width="20" height="20" align="absmiddle" alt=""></picture> One Click
 Choose a snap and it is already on your clipboard. Paste it into a chat, a mail or a document.
 
 </td>
 <td width="33%" valign="top">
 
-### <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/crosshair.svg"><img src="docs/icons/light/crosshair.svg" width="20" height="20" align="center" alt=""></picture> Exact to the Pixel
+### <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/crosshair.svg"><img src="docs/icons/light/crosshair.svg" width="20" height="20" align="absmiddle" alt=""></picture> Exact to the Pixel
 No cut edges, no repeated rows, no missing last line. [Every pixel is checked](#checked-pixel-by-pixel) at four screen scales.
 
 </td>
 <td width="33%" valign="top">
 
-### <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/shield-check.svg"><img src="docs/icons/light/shield-check.svg" width="20" height="20" align="center" alt=""></picture> Private
+### <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/shield-check.svg"><img src="docs/icons/light/shield-check.svg" width="20" height="20" align="absmiddle" alt=""></picture> Private
 No account, no upload, no tracking. Kshan makes no network requests at all.
 
 </td>
@@ -59,12 +59,12 @@ No account, no upload, no tracking. Kshan makes no network requests at all.
 
 ## Four Snaps
 
-| | Snap | Keys | What it does |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Snap | Keys | What it does |
 | --- | --- | --- | --- |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/scan.svg"><img src="docs/icons/light/scan.svg" width="20" height="20" align="center" alt=""></picture> | **Area** | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>1</kbd> | Drag any area, or click a block to take exactly that block. Drag to the screen edge and the page scrolls along. |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/app-window.svg"><img src="docs/icons/light/app-window.svg" width="20" height="20" align="center" alt=""></picture> | **Visible View** | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>2</kbd> | Just what you see now. |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/file-text.svg"><img src="docs/icons/light/file-text.svg" width="20" height="20" align="center" alt=""></picture> | **Full Page** | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>3</kbd> | Top to bottom and side to side, scrolled for you. |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/monitor-down.svg"><img src="docs/icons/light/monitor-down.svg" width="20" height="20" align="center" alt=""></picture> | **Scroll** | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>4</kbd> | Starts where you are and keeps going until you press <kbd>Enter</kbd>. Made for chats, feeds and side panels. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/scan.svg"><img src="docs/icons/light/scan.svg" width="20" height="20" align="absmiddle" alt=""></picture> | **Area** | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>1</kbd> | Drag any area, or click a block to take exactly that block. Drag to the screen edge and the page scrolls along. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/app-window.svg"><img src="docs/icons/light/app-window.svg" width="20" height="20" align="absmiddle" alt=""></picture> | **Visible View** | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>2</kbd> | Just what you see now. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/file-text.svg"><img src="docs/icons/light/file-text.svg" width="20" height="20" align="absmiddle" alt=""></picture> | **Full Page** | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>3</kbd> | Top to bottom and side to side, scrolled for you. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/monitor-down.svg"><img src="docs/icons/light/monitor-down.svg" width="20" height="20" align="absmiddle" alt=""></picture> | **Scroll** | <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>4</kbd> | Starts where you are and keeps going until you press <kbd>Enter</kbd>. Made for chats, feeds and side panels. |
 
 > **Example:** a long recipe page. Press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>3</kbd>, wait a few seconds, then press <kbd>Ctrl</kbd> <kbd>V</kbd> in a chat. The whole recipe is there, in one picture.
 
@@ -79,23 +79,23 @@ No account, no upload, no tracking. Kshan makes no network requests at all.
 <td width="50%" valign="top">
 
 **Capture**
-- <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/component.svg"><img src="docs/icons/light/component.svg" width="16" height="16" align="top" alt=""></picture> **Smart blocks**: point at a card, picture or table and click
-- <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/panel-right.svg"><img src="docs/icons/light/panel-right.svg" width="16" height="16" align="top" alt=""></picture> **Inner panels**: works in apps that scroll a panel, not the page
-- <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/move-horizontal.svg"><img src="docs/icons/light/move-horizontal.svg" width="16" height="16" align="top" alt=""></picture> **Wide pages**: Full Page takes the whole width too
-- <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/pin.svg"><img src="docs/icons/light/pin.svg" width="16" height="16" align="top" alt=""></picture> **Pinned bars appear once**, not on every screen
-- <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/image.svg"><img src="docs/icons/light/image.svg" width="16" height="16" align="top" alt=""></picture> **Lazy pictures** are given time to load
-- <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/timer.svg"><img src="docs/icons/light/timer.svg" width="16" height="16" align="top" alt=""></picture> **3 or 5 second wait**, to open a menu before the snap
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/component.svg"><img src="docs/icons/light/component.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Smart blocks**: point at a card, picture or table and click<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/panel-right.svg"><img src="docs/icons/light/panel-right.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Inner panels**: works in apps that scroll a panel, not the page<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/move-horizontal.svg"><img src="docs/icons/light/move-horizontal.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Wide pages**: Full Page takes the whole width too<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/pin.svg"><img src="docs/icons/light/pin.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Pinned bars appear once**, not on every screen<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/image.svg"><img src="docs/icons/light/image.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Lazy pictures** are given time to load<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/timer.svg"><img src="docs/icons/light/timer.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **3 or 5 second wait**, to open a menu before the snap
 
 </td>
 <td width="50%" valign="top">
 
 **Mark Up**
-- <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/move-up-right.svg"><img src="docs/icons/light/move-up-right.svg" width="16" height="16" align="top" alt=""></picture> **Arrow, box, pen and text**
-- <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/highlighter.svg"><img src="docs/icons/light/highlighter.svg" width="16" height="16" align="top" alt=""></picture> **Highlighter** that keeps the words readable
-- <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/list-ordered.svg"><img src="docs/icons/light/list-ordered.svg" width="16" height="16" align="top" alt=""></picture> **Numbered steps** that count by themselves
-- <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/eye-off.svg"><img src="docs/icons/light/eye-off.svg" width="16" height="16" align="top" alt=""></picture> **Hide** phone numbers, names and keys
-- <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/crop.svg"><img src="docs/icons/light/crop.svg" width="16" height="16" align="top" alt=""></picture> **Crop**, and move any mark later
-- <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/undo-2.svg"><img src="docs/icons/light/undo-2.svg" width="16" height="16" align="top" alt=""></picture> **Undo and redo** for everything
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/move-up-right.svg"><img src="docs/icons/light/move-up-right.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Arrow, box, pen and text**<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/highlighter.svg"><img src="docs/icons/light/highlighter.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Highlighter** that keeps the words readable<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/list-ordered.svg"><img src="docs/icons/light/list-ordered.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Numbered steps** that count by themselves<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/eye-off.svg"><img src="docs/icons/light/eye-off.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Hide** phone numbers, names and keys<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/crop.svg"><img src="docs/icons/light/crop.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Crop**, and move any mark later<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/undo-2.svg"><img src="docs/icons/light/undo-2.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Undo and redo** for everything
 
 </td>
 </tr>
@@ -103,19 +103,19 @@ No account, no upload, no tracking. Kshan makes no network requests at all.
 <td width="50%" valign="top">
 
 **Save and Share**
-- <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/copy-check.svg"><img src="docs/icons/light/copy-check.svg" width="16" height="16" align="top" alt=""></picture> **Copied automatically**, and copied again when you ask
-- <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/save.svg"><img src="docs/icons/light/save.svg" width="16" height="16" align="top" alt=""></picture> **PNG, JPG or PDF**
-- <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/download.svg"><img src="docs/icons/light/download.svg" width="16" height="16" align="top" alt=""></picture> **Save Automatically**, if you want every snap as a file
-- <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/scan-search.svg"><img src="docs/icons/light/scan-search.svg" width="16" height="16" align="top" alt=""></picture> **Full sharpness** on high-resolution screens
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/copy-check.svg"><img src="docs/icons/light/copy-check.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Copied automatically**, and copied again when you ask<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/save.svg"><img src="docs/icons/light/save.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **PNG, JPG or PDF**<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/download.svg"><img src="docs/icons/light/download.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Save Automatically**, if you want every snap as a file<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/scan-search.svg"><img src="docs/icons/light/scan-search.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Full sharpness** on high-resolution screens
 
 </td>
 <td width="50%" valign="top">
 
 **Quick to Use**
-- <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/keyboard.svg"><img src="docs/icons/light/keyboard.svg" width="16" height="16" align="top" alt=""></picture> **A key for each snap**, and you can change them
-- <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/repeat.svg"><img src="docs/icons/light/repeat.svg" width="16" height="16" align="top" alt=""></picture> **Enter repeats** your last kind of snap from the menu
-- <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/mouse-pointer-click.svg"><img src="docs/icons/light/mouse-pointer-click.svg" width="16" height="16" align="top" alt=""></picture> **Right-click menu** on any page
-- <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/toggle-right.svg"><img src="docs/icons/light/toggle-right.svg" width="16" height="16" align="top" alt=""></picture> **Two switches**, no settings page to learn
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/keyboard.svg"><img src="docs/icons/light/keyboard.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **A key for each snap**, and you can change them<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/repeat.svg"><img src="docs/icons/light/repeat.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Enter repeats** your last kind of snap from the menu<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/mouse-pointer-click.svg"><img src="docs/icons/light/mouse-pointer-click.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Right-click menu** on any page<br>
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/toggle-right.svg"><img src="docs/icons/light/toggle-right.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp; **Two switches**, no settings page to learn
 
 </td>
 </tr>
@@ -254,7 +254,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and checks, and [SECURIT
     <td valign="middle">
       <strong>Devnetra Consultancy</strong> designs and builds thoughtful, privacy-first software.<br>
       Kshan answers a simple question: why should a screenshot take more than one click?<br><br>
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/mail.svg"><img src="docs/icons/light/mail.svg" width="16" height="16" align="top" alt=""></picture> <a href="mailto:devnetraconsultancy@gmail.com">devnetraconsultancy@gmail.com</a> · support, feedback and partnerships
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/mail.svg"><img src="docs/icons/light/mail.svg" width="16" height="16" align="absmiddle" alt=""></picture> <a href="mailto:devnetraconsultancy@gmail.com">devnetraconsultancy@gmail.com</a> · support, feedback and partnerships
     </td>
   </tr>
 </table>
