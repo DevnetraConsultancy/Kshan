@@ -169,6 +169,16 @@ Prefer the source? Choose **Code › Download ZIP** at the top of this page, unz
 > [!TIP]
 > Keep the folder where it is after loading: Chrome runs the extension from it. Kshan needs Chrome 111 or later. Edge and Brave are built on the same engine. To use it in Incognito, open **Details** and turn on **Allow in Incognito**.
 
+### Verify your download
+
+| File | SHA-256 |
+| --- | --- |
+| `Kshan-v1.4.3.zip` | `99c03a62c25e893cedba91e86be7d04d42a985472efad3b4b68ed410a2cdfd6f` |
+
+```powershell
+Get-FileHash .\Kshan-v1.4.3.zip
+```
+
 ## Privacy
 
 | Kshan never… | |
@@ -252,10 +262,10 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and checks, and [SECURIT
 
 <table>
   <tr>
-    <td width="170" align="center" valign="middle">
+    <td width="270" align="center" valign="middle">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="docs/brand/devnetra-logo-white-text.svg">
-        <img src="docs/brand/devnetra-logo-dark-text.svg" alt="Devnetra Consultancy" width="140">
+        <source media="(prefers-color-scheme: dark)" srcset="docs/brand/devnetra-main-white.svg">
+        <img src="docs/brand/devnetra-main-black.svg" alt="Devnetra Consultancy" width="240">
       </picture>
     </td>
     <td valign="middle">
@@ -280,6 +290,11 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and checks, and [SECURIT
 <td width="190"><a href="https://github.com/DevnetraConsultancy/Smriti-Auto-Fast-Browser-Form-Filler"><b>Smriti</b></a></td>
 <td width="584">A private form filler: one click fills the whole form</td>
 </tr>
+<tr>
+<td width="64" align="center"><a href="https://github.com/DevnetraConsultancy/Vismriti"><img src="docs/logos/vismriti.png" width="36" height="36" alt="Vismriti logo"></a></td>
+<td width="190"><a href="https://github.com/DevnetraConsultancy/Vismriti"><b>Vismriti</b></a></td>
+<td width="584">A cache cleaner that keeps you signed in</td>
+</tr>
 <tr><th colspan="3" align="left"><br>Windows Software</th></tr>
 <tr>
 <td width="64" align="center"><a href="https://github.com/DevnetraConsultancy/NDM-Nee-Download-Manager"><img src="docs/logos/ndm.png" width="36" height="36" alt="NDM logo"></a></td>
@@ -288,29 +303,9 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and checks, and [SECURIT
 </tr>
 <tr><th colspan="3" align="left"><br>Learning and Exams</th></tr>
 <tr>
-<td width="64" align="center"><a href="https://devnetra-study.pages.dev/geography/"><img src="docs/logos/geoonline.png" width="36" height="36" alt="GeoOnline logo"></a></td>
-<td width="190"><a href="https://devnetra-study.pages.dev/geography/"><b>GeoOnline</b></a></td>
-<td width="584">A map atlas and quiz for UPSC</td>
-</tr>
-<tr>
-<td width="64" align="center"><a href="https://devnetra-study.pages.dev/polity"><img src="docs/logos/polity.png" width="36" height="36" alt="Polity Master logo"></a></td>
-<td width="190"><a href="https://devnetra-study.pages.dev/polity"><b>Polity&nbsp;Master</b></a></td>
-<td width="584">The whole Indian Polity syllabus, in Bengali</td>
-</tr>
-<tr>
-<td width="64" align="center"><a href="https://devnetra-study.pages.dev/math"><img src="docs/logos/math.png" width="36" height="36" alt="Math Champion logo"></a></td>
-<td width="190"><a href="https://devnetra-study.pages.dev/math"><b>Math&nbsp;Champion</b></a></td>
-<td width="584">Quantitative aptitude for SSC, with every step shown</td>
-</tr>
-<tr>
-<td width="64" align="center"><a href="https://devnetra-study.pages.dev/reasoning"><img src="docs/logos/reasoning.png" width="36" height="36" alt="Reasoning Master logo"></a></td>
-<td width="190"><a href="https://devnetra-study.pages.dev/reasoning"><b>Reasoning&nbsp;Master</b></a></td>
-<td width="584">Verbal and non-verbal reasoning, in Bengali</td>
-</tr>
-<tr>
-<td width="64" align="center"><a href="https://devnetra-study.pages.dev/static-gk"><img src="docs/logos/sgk.png" width="36" height="36" alt="Static GK logo"></a></td>
-<td width="190"><a href="https://devnetra-study.pages.dev/static-gk"><b>Static&nbsp;GK</b></a></td>
-<td width="584">Static GK to learn, revise and quiz, in Bengali</td>
+<td width="64" align="center"><a href="https://devnetra-study.pages.dev/"><img src="docs/logos/sentinel.png" width="36" height="36" alt="Sentinel logo"></a></td>
+<td width="190"><a href="https://devnetra-study.pages.dev/"><b>Sentinel</b></a></td>
+<td width="584">Geography, polity, maths, reasoning and static GK in one app</td>
 </tr>
 <tr>
 <td width="64" align="center"><a href="https://neeline.vercel.app"><img src="docs/logos/neeline.png" width="36" height="36" alt="NeeLine logo"></a></td>
