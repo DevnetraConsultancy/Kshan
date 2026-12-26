@@ -2,11 +2,13 @@
 body { width: 264px; padding: 10px; user-select: none; }
 header { display: flex; align-items: center; margin: 0 0 8px; }
 
-h1 { flex: 1; margin: 0 0 0 8px; font-size: 14px; font-weight: 600; }
+/* The trimmed box is the capital letter alone, so any font sits centred on the mark. */
+h1 { flex: 1; margin: 0 0 0 8px; font-size: 14px; font-weight: 600; text-box: trim-both cap alphabetic; }
 
 .delay { display: flex; }
 .delay input { position: absolute; opacity: 0; pointer-events: none; }
 .delay span { display: block; padding: 4px 8px; border-radius: 7px; font-size: 12px; color: var(--faint); cursor: pointer; }
+@supports (text-box: trim-both cap alphabetic) { .delay span { padding: 8px; text-box: trim-both cap alphabetic; } }
 .delay span:hover, .delay :checked + span { color: var(--ink); }
 .delay :checked + span { background: var(--fill-strong); }
 .delay :focus-visible + span { outline: 1px solid var(--ink); }

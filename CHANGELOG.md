@@ -2,6 +2,9 @@
 
 All notable changes to Kshan. Dates are in YYYY-MM-DD.
 
+## 1.4.4 — 2026-12-26
+- Fixed: the name in the menu, the wait buttons and the two title lines in the editor were up to one pixel off the middle of the logo. They are now centred in every font.
+
 ## 1.4.3 — 2026-12-25
 One sweep over every kind of page, window and key that had not been tested before.
 

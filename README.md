@@ -173,10 +173,10 @@ Prefer the source? Choose **Code › Download ZIP** at the top of this page, unz
 
 | File | SHA-256 |
 | --- | --- |
-| `Kshan-v1.4.3.zip` | `99c03a62c25e893cedba91e86be7d04d42a985472efad3b4b68ed410a2cdfd6f` |
+| `Kshan-v1.4.4.zip` | `ef3876437ca994b2a8be3b6fc03b077752f753977414edb7538b708b1d518fba` |
 
 ```powershell
-Get-FileHash .\Kshan-v1.4.3.zip
+Get-FileHash .\Kshan-v1.4.4.zip
 ```
 
 ## Privacy

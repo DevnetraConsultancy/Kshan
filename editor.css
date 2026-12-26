@@ -4,8 +4,9 @@ body { position: relative; }
 header { position: fixed; inset: 0 0 auto; display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: var(--paper); border-bottom: 1px solid var(--line); z-index: 3; }
 .about { flex: 1; min-width: 0; margin-left: 3px; }
 h1, .about p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-h1 { font-size: 13px; font-weight: 600; }
-.about p { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* Trimmed to the letters, so the two lines sit centred on the mark in any font. The padding keeps tails and accents from being cut. */
+h1 { margin-top: -6px; padding-top: 6px; font-size: 13px; font-weight: 600; text-box: trim-start cap alphabetic; }
+.about p { margin-bottom: -6px; padding-bottom: 6px; text-box: trim-end cap alphabetic; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 header button { height: 32px; padding: 0 13px; border-radius: 9px; font-weight: 600; white-space: nowrap; }
 .plain { color: var(--muted); font-variant-numeric: tabular-nums; }
 .plain:hover { background: var(--fill); color: var(--ink); }
