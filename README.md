@@ -15,18 +15,18 @@
 [![Release](https://img.shields.io/github/v/release/DevnetraConsultancy/Kshan?style=flat-square&color=000&labelColor=555&label=release)](https://github.com/DevnetraConsultancy/Kshan/releases/latest)
 [![License: MIT](https://img.shields.io/badge/license-MIT-000?style=flat-square)](LICENSE.txt)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-000?style=flat-square&logo=googlechrome&logoColor=white)](manifest.json)
-[![Chrome 111+](https://img.shields.io/badge/Chrome-111%2B-000?style=flat-square)](#install)
-[![Zero dependencies](https://img.shields.io/badge/dependencies-0-000?style=flat-square)](#for-developers)
-[![No network requests](https://img.shields.io/badge/network%20requests-0-000?style=flat-square)](#privacy)
+[![Chrome 111+](https://img.shields.io/badge/Chrome-111%2B-000?style=flat-square)](#-install)
+[![Zero dependencies](https://img.shields.io/badge/dependencies-0-000?style=flat-square)](#-for-developers)
+[![No network requests](https://img.shields.io/badge/network%20requests-0-000?style=flat-square)](#-privacy)
 [![Stars](https://img.shields.io/github/stars/DevnetraConsultancy/Kshan?style=flat-square&color=000)](https://github.com/DevnetraConsultancy/Kshan/stargazers)
 
 [**Download**](https://github.com/DevnetraConsultancy/Kshan/releases/latest) &nbsp;·&nbsp;
-[Four Snaps](#four-snaps) &nbsp;·&nbsp;
-[Tour](#a-quick-tour) &nbsp;·&nbsp;
-[Features](#features) &nbsp;·&nbsp;
-[Install](#install) &nbsp;·&nbsp;
-[Privacy](#privacy) &nbsp;·&nbsp;
-[FAQ](#faq) &nbsp;·&nbsp;
+[Four Snaps](#-four-snaps) &nbsp;·&nbsp;
+[Tour](#-a-quick-tour) &nbsp;·&nbsp;
+[Features](#-features) &nbsp;·&nbsp;
+[Install](#-install) &nbsp;·&nbsp;
+[Privacy](#-privacy) &nbsp;·&nbsp;
+[FAQ](#-faq) &nbsp;·&nbsp;
 [Changelog](CHANGELOG.md)
 
 <br>
@@ -48,7 +48,7 @@ Choose a snap and it is already on your clipboard. Paste it into a chat, a mail 
 <td width="33%" valign="top">
 
 ### <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/crosshair.svg"><img src="docs/icons/light/crosshair.svg" width="20" height="20" align="absmiddle" alt=""></picture> Exact to the Pixel
-No cut edges, no repeated rows, no missing last line. [Every pixel is checked](#checked-pixel-by-pixel) at four screen scales.
+No cut edges, no repeated rows, no missing last line. [Every pixel is checked](#-checked-pixel-by-pixel) at four screen scales.
 
 </td>
 <td width="33%" valign="top">
@@ -60,7 +60,7 @@ No account, no upload, no tracking. Kshan makes no network requests at all.
 </tr>
 </table>
 
-## Four Snaps
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/camera.svg"><img src="docs/icons/light/camera.svg" width="20" height="20" align="absmiddle" alt=""></picture> Four Snaps
 
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Snap | Keys | What it does |
 | --- | --- | --- | --- |
@@ -71,11 +71,11 @@ No account, no upload, no tracking. Kshan makes no network requests at all.
 
 > **Example:** a long recipe page. Press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>3</kbd>, wait a few seconds, then press <kbd>Ctrl</kbd> <kbd>V</kbd> in a chat. The whole recipe is there, in one picture.
 
-## A Quick Tour
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/map.svg"><img src="docs/icons/light/map.svg" width="20" height="20" align="absmiddle" alt=""></picture> A Quick Tour
 
 <img src="docs/showcase/tour.jpg" alt="Annotated tour of the editor: copy, save, hide, highlight, numbered steps, boxes, crop and undo" width="100%">
 
-## Features
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/list-checks.svg"><img src="docs/icons/light/list-checks.svg" width="20" height="20" align="absmiddle" alt=""></picture> Features
 
 <table>
 <tr>
@@ -128,7 +128,7 @@ No account, no upload, no tracking. Kshan makes no network requests at all.
 </tr>
 </table>
 
-## Gallery
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/images.svg"><img src="docs/icons/light/images.svg" width="20" height="20" align="absmiddle" alt=""></picture> Gallery
 
 <table>
 <tr>
@@ -141,7 +141,7 @@ No account, no upload, no tracking. Kshan makes no network requests at all.
 </tr>
 </table>
 
-## Keyboard Shortcuts
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/keyboard.svg"><img src="docs/icons/light/keyboard.svg" width="20" height="20" align="absmiddle" alt=""></picture> Keyboard Shortcuts
 
 | Keys | Action |
 | --- | --- |
@@ -157,7 +157,7 @@ No account, no upload, no tracking. Kshan makes no network requests at all.
 
 If another extension already uses a key, set your own at `chrome://extensions/shortcuts`.
 
-## Install
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/download.svg"><img src="docs/icons/light/download.svg" width="20" height="20" align="absmiddle" alt=""></picture> Install
 
 1. Download **`Kshan-vX.Y.Z.zip`** from the [latest release](https://github.com/DevnetraConsultancy/Kshan/releases/latest) and unzip it.
 2. Open `chrome://extensions` and turn on **Developer mode** (top right).
@@ -169,7 +169,7 @@ Prefer the source? Choose **Code › Download ZIP** at the top of this page, unz
 > [!TIP]
 > Keep the folder where it is after loading: Chrome runs the extension from it. Kshan needs Chrome 111 or later. Edge and Brave are built on the same engine. To use it in Incognito, open **Details** and turn on **Allow in Incognito**.
 
-### Verify your download
+### <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/badge-check.svg"><img src="docs/icons/light/badge-check.svg" width="20" height="20" align="absmiddle" alt=""></picture> Verify Your Download
 
 | File | SHA-256 |
 | --- | --- |
@@ -179,7 +179,7 @@ Prefer the source? Choose **Code › Download ZIP** at the top of this page, unz
 Get-FileHash .\Kshan-v1.4.4.zip
 ```
 
-## Privacy
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/shield-check.svg"><img src="docs/icons/light/shield-check.svg" width="20" height="20" align="absmiddle" alt=""></picture> Privacy
 
 | Kshan never… | |
 | --- | --- |
@@ -197,7 +197,7 @@ Get-FileHash .\Kshan-v1.4.4.zip
 
 Full details in the [privacy policy](privacy-policy.html).
 
-## Checked Pixel by Pixel
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/scan.svg"><img src="docs/icons/light/scan.svg" width="20" height="20" align="absmiddle" alt=""></picture> Checked Pixel by Pixel
 
 A screenshot tool that loses one line is worse than none. So Kshan is tested on sheets where **every pixel holds its own address**. If a snap cuts, repeats or shifts anything, the test names the exact pixel.
 
@@ -206,7 +206,7 @@ A screenshot tool that loses one line is worse than none. So Kshan is tested on 
 | Pixel audit | 72 snaps at 100, 125, 150 and 200% screen scale, and at three page zooms |
 | End-to-end tests | 51 tests, run in a real Chromium at each scale |
 
-## FAQ
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/circle-question-mark.svg"><img src="docs/icons/light/circle-question-mark.svg" width="20" height="20" align="absmiddle" alt=""></picture> FAQ
 
 <details>
 <summary><b>What is the difference between Full Page and Scroll?</b></summary>
@@ -233,7 +233,7 @@ A screenshot tool that loses one line is worse than none. So Kshan is tested on 
 <br>Chat bubbles and cookie bars would repeat on every screen, so long snaps leave them out. <b>Visible View</b> keeps them.
 </details>
 
-## For Developers
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/code.svg"><img src="docs/icons/light/code.svg" width="20" height="20" align="absmiddle" alt=""></picture> For Developers
 
 No build step and no dependencies: plain HTML, CSS and JavaScript.
 
@@ -258,7 +258,7 @@ npm run package     # folder and zip in dist/
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and checks, and [SECURITY.md](SECURITY.md) to report a vulnerability.
 
-## About
+## <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/building-2.svg"><img src="docs/icons/light/building-2.svg" width="20" height="20" align="absmiddle" alt=""></picture> About
 
 <table>
   <tr>
@@ -270,13 +270,12 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and checks, and [SECURIT
     </td>
     <td valign="middle">
       <strong>Devnetra Consultancy</strong> designs and builds thoughtful, privacy-first software.<br>
-      Kshan answers a simple question: why should a screenshot take more than one click?<br><br>
-      <a href="https://devnetra.in/connect?product=Kshan"><img src="docs/connect.svg" alt="Connect With Us" height="52"></a>
+      Kshan answers a simple question: why should a screenshot take more than one click?
     </td>
   </tr>
 </table>
 
-### More from Devnetra
+### <picture><source media="(prefers-color-scheme: dark)" srcset="docs/icons/dark/layout-grid.svg"><img src="docs/icons/light/layout-grid.svg" width="20" height="20" align="absmiddle" alt=""></picture> More from Devnetra
 
 <table>
 <tr><th colspan="3" align="left"><br>Web Apps</th></tr>
@@ -336,6 +335,10 @@ See them all at [devnetra.in/products](https://devnetra.in/products).
 <br>
 
 If Kshan saves you a few clicks, star the repository and tell a friend who still crops by hand.
+
+<a href="https://devnetra.in/connect?product=Kshan"><img src="docs/connect.svg" alt="Connect with Us" height="52"></a>
+
+<br><br>
 
 <sub>Released under the <a href="LICENSE.txt">MIT License</a> · © 2026 Devnetra Consultancy · Icons by <a href="https://lucide.dev">Lucide</a>, under the <a href="docs/icons/LICENSE.txt">ISC License</a></sub>
 
