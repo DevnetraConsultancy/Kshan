@@ -2,6 +2,9 @@
 
 All notable changes to Kshan. Dates are in YYYY-MM-DD.
 
+## 1.4.5 — 2026-12-28
+- The bottom of the menu has a small mail icon that opens the contact form on devnetra.in.
+
 ## 1.4.4 — 2026-12-26
 - Fixed: the name in the menu, the wait buttons and the two title lines in the editor were up to one pixel off the middle of the logo. They are now centred in every font.
 
